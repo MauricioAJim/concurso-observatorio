@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concurso del Observatorio</title>
+<style>
+/* VOICE: concurso de feria, institucional y cercano, tratando de usted.
+   IDEA: un set de preguntas con escalera de puntos; el Geoportal es el escenario principal.
+   PICTURE: el tablero vivo de Centros Digitales en la portada; al acertar, el recurso real del portal.
+   COLOUR and TYPE: sistema de diseño Ministerio TIC (azul institucional, violeta, acero, azul noche, cian solo como regla), Arial.
+   LAYOUT: escenario a la izquierda y escalera a la derecha; en teléfono, la escalera pasa a una barra de progreso. */
+:root{color-scheme:light;
+--fondo:#fafaff;--bruma-cian:#d3effc;--bruma-lavanda:#e2d8f4;--superficie:#feffff;
+--azul:#005be4;--profundo:#0e1490;--noche:#051844;--violeta:#5e00b2;--cian:#5ccbf2;--acero:#245989;
+--lavanda:#e0d2ef;--tinte-azul:#dfe0fc;--tinte-lila:#ecdbf9;--celeste:#beeafa;--enlace:#3038d8;
+--sombra:-6px 5px 13px rgba(0,91,228,.30);--sombra-int:-4px 5px 20px rgba(0,68,171,.36);
+--arial:Arial,"Helvetica Neue",Helvetica,"Liberation Sans",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font:17px/1.45 var(--arial);color:var(--profundo);overflow-x:clip;min-height:100vh;
+background:radial-gradient(60% 55% at 0% 0%,var(--bruma-cian),transparent 70%),radial-gradient(55% 55% at 100% 100%,var(--bruma-lavanda),transparent 70%),var(--fondo);background-attachment:fixed}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--violeta);outline-offset:3px}
+a{color:var(--enlace)}
+.cab{display:flex;align-items:center;gap:16px;padding:14px max(3vw,16px);flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:14px;flex:1}
+.marca svg,.marca img{flex:none}
+.logo{height:56px;width:auto;max-width:220px}.logo.ontic{height:64px;max-width:none}.minis{border-left:2px solid var(--lavanda);padding-left:14px}.logo.min{height:44px;max-width:200px}
+.marca b{display:block;color:var(--azul);font-size:15px;line-height:1.15}
+.marca span{font-size:13px}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.bt{border:0;border-radius:17px;padding:11px 20px;min-height:44px;font-weight:700;background:var(--azul);color:#fff;box-shadow:var(--sombra);text-decoration:none;display:inline-flex;align-items:center}
+.bt.v{background:var(--violeta)}.bt.s{background:var(--superficie);color:var(--noche)}
+.bt.l{background:var(--tinte-lila);color:var(--noche);box-shadow:none}
+.bt.on{background:var(--violeta);color:#fff}
+.bt:disabled{opacity:.4;cursor:default}
+.esc{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;padding:4px max(3vw,16px) 28px;max-width:1560px;margin:0 auto}
+.esc.ancho{grid-template-columns:minmax(0,1fr)}.esc.ancho .lado{display:none}
+.panel{background:var(--superficie);border-radius:26px;box-shadow:var(--sombra);padding:clamp(18px,2.4vw,34px)}
+.vista{display:none}.vista.on{display:block}
+h1{font-size:clamp(32px,4vw,54px);line-height:1.07;color:var(--azul);margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,36px);line-height:1.1;color:var(--azul);margin:0 0 10px;text-wrap:balance;font-weight:400}
+h3{font-size:20px;color:var(--noche);margin:0 0 8px;line-height:1.2}
+.lead{font-size:clamp(17px,1.5vw,21px);margin:0 0 18px;max-width:62ch}
+.fte{font-size:14px}
+.acc{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* Portada con el Geoportal como protagonista */
+.inicio{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.cifra-ini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cifra-ini .ci{padding:18px;border:0;text-align:left;font:inherit;cursor:pointer;box-shadow:var(--sombra-int);transition:transform .15s;display:flex;flex-direction:column;gap:6px;min-height:132px}
+.cifra-ini .ci:hover{transform:translateY(-3px)}
+.cifra-ini .ci:nth-child(4){background:var(--profundo)}
+.cifra-ini .ci:nth-child(5){background:var(--tinte-azul);color:var(--profundo)}
+.cifra-ini .ci:nth-child(6){background:var(--tinte-lila);color:var(--noche)}
+.cifra-ini .ci b{font-size:clamp(28px,3vw,40px);line-height:1}
+.cifra-ini .ci span{font-size:17px}
+.cifra-ini .ci small{font-size:14px;margin-top:auto;font-weight:700;opacity:.9}
+.vivo{position:relative;border-radius:26px;overflow:hidden;background:var(--noche);min-height:460px;box-shadow:var(--sombra-int);display:flex;flex-direction:column}
+.vivo iframe{flex:1;border:0;width:100%;background:#fff}
+.vivo .pie{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:var(--profundo);color:#fff;font-size:14px}
+.vivo .pie b{flex:1}
+.vivo .pie a{color:#fff}
+.rondas{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.pasos{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:10px}
+.pasos li{display:flex;gap:14px;align-items:center}
+.pasos i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;background:var(--violeta)}
+.pasos li:nth-child(even) i{background:var(--azul)}
+.cifras{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
+.ci{border-radius:19px;padding:14px 16px;color:#fff;background:var(--violeta)}
+.ci:nth-child(2){background:var(--azul)}.ci:nth-child(3){background:var(--acero)}.ci:nth-child(4){background:var(--profundo)}.ci:nth-child(5){background:var(--tinte-azul);color:var(--profundo)}
+.ci b{display:block;font-size:clamp(26px,2.6vw,36px);line-height:1}
+.ci span{font-size:14px;font-weight:700}
+/* Pregunta */
+.meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.etq{display:inline-block;border-radius:8px;padding:6px 12px;font-size:14px;font-weight:700;background:var(--tinte-lila);color:var(--noche)}
+.etq.a{background:var(--azul);color:#fff}.etq.g{background:var(--acero);color:#fff}
+.reloj{margin-left:auto;position:relative;width:86px;height:86px;flex:none}
+.reloj svg{width:100%;height:100%;transform:rotate(-90deg)}
+.reloj b{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;color:var(--noche)}
+.reloj.prisa b{color:var(--violeta)}
+.preg{font-size:clamp(22px,2.4vw,34px);line-height:1.15;color:var(--noche);font-weight:700;margin:6px 0 10px;text-wrap:balance}
+.dondeb{font-size:15px;margin:0 0 16px;min-height:1em}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.op{display:flex;align-items:center;gap:14px;text-align:left;border:0;border-radius:19px;padding:16px 18px;min-height:86px;color:#fff;font-size:clamp(17px,1.6vw,21px);font-weight:700;box-shadow:var(--sombra-int);transition:transform .15s,opacity .3s}
+.op:hover:not(:disabled){transform:translateY(-2px)}
+.op .fg{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.op .lt{flex:none;font-size:15px;opacity:.9}
+.op0{background:var(--violeta)}.op1{background:var(--azul)}.op2{background:var(--acero)}.op3{background:var(--profundo)}
+.op.apaga{background:var(--lavanda);color:var(--noche);box-shadow:none}
+.op.apaga .fg{background:rgba(5,24,68,.1)}
+.op.oculta{visibility:hidden}
+.op.bien{outline:5px solid var(--cian);outline-offset:3px}
+.op{position:relative}
+.op .sello{position:absolute;top:-12px;right:16px;font-size:14px;background:#fff;color:var(--noche);border-radius:8px;padding:4px 10px;white-space:nowrap;box-shadow:var(--sombra)}
+.op.bien .sello{background:var(--cian);color:var(--noche)}
+.comod{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.res{margin-top:20px;border-radius:26px;padding:20px 22px;background:var(--tinte-azul);display:none}
+.res.on{display:block}.res.mal{background:var(--tinte-lila)}
+.res h3{font-size:24px}
+.res p{margin:0 0 12px;max-width:74ch}
+.concepto{margin:6px 0 14px;padding:14px 16px;border-radius:17px;background:var(--superficie);border-left:6px solid var(--violeta)}
+.concepto b{color:var(--violeta)}
+.concepto p{margin:6px 0 0;font-size:16px}
+/* Escalera */
+.lado{position:relative}
+.lado-in{position:absolute;inset:0;display:flex;flex-direction:column;gap:16px}
+.lado-in .lista-p{flex:1 1 0;min-height:0;padding:8px;display:flex;flex-direction:column}
+.esca{list-style:none;margin:0;padding:10px;display:flex;flex-direction:column;gap:3px;flex:1 1 0;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--lavanda) transparent}
+.esca li{display:flex;justify-content:space-between;gap:10px;padding:6px 12px;border-radius:10px;font-size:14px}
+.esca li b{white-space:nowrap;font-weight:400}
+.esca li .es{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.esca li .es i{width:12px;height:12px;border-radius:50%;background:var(--lavanda);display:inline-block}
+.esca li.ok .es i{background:var(--azul)}.esca li.no .es i{background:var(--violeta);border-radius:3px}
+.esca li.ok,.esca li.no{background:var(--fondo)}
+.esca li.act{background:var(--azul);color:#fff}
+.marc{text-align:center}
+.marc b{display:block;font-size:40px;color:var(--violeta);line-height:1}
+.barra{display:none;height:10px;border-radius:9px;background:var(--tinte-azul);overflow:hidden;margin-bottom:12px}
+.barra i{display:block;height:100%;background:var(--azul);width:0;transition:width .4s}
+/* Ventana del recurso */
+.velo{position:fixed;inset:0;background:rgba(5,24,68,.55);display:none;align-items:center;justify-content:center;padding:2vh 2vw;z-index:9}
+.velo.on{display:flex}
+.vent{background:var(--fondo);border-radius:26px;width:min(1440px,100%);height:min(94vh,1000px);display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--sombra-int)}
+.vcab{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--superficie);flex-wrap:wrap}
+.vcab h3{margin:0;flex:1;font-size:clamp(17px,1.6vw,22px)}
+.tabs{display:flex;gap:6px}
+.tab{border:0;border-radius:8px;padding:10px 16px;min-height:44px;background:var(--tinte-azul);color:var(--profundo);font-weight:700}
+.tab[aria-selected=true]{background:var(--violeta);color:#fff}
+.vcuerpo{flex:1;position:relative;overflow:auto}
+.marco{position:absolute;inset:0;display:flex;flex-direction:column}
+.marco iframe{flex:1;border:0;width:100%;background:#fff}
+.aviso{margin:12px 18px 0;padding:12px 16px;border-radius:17px;background:var(--tinte-lila);color:var(--noche);font-size:15px;display:none}
+.aviso.on{display:block}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;padding:22px;overflow:auto}
+.car{background:var(--superficie);border-radius:26px;box-shadow:var(--sombra);overflow:hidden;display:flex;flex-direction:column}
+.car .img{aspect-ratio:3/4;background:linear-gradient(160deg,var(--azul),var(--violeta));display:grid;place-items:center;color:#fff;font-weight:700;text-align:center;padding:18px;font-size:20px;position:relative}
+.car .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.car .tx{padding:16px}
+.car .tx p{margin:4px 0;font-size:15px}
+/* Concepto dentro de la ventana */
+.pconc{padding:clamp(18px,3vw,44px);max-width:980px}
+.pconc .tarjeta{background:var(--superficie);border-radius:26px;box-shadow:var(--sombra);padding:clamp(20px,3vw,40px);border-left:10px solid var(--violeta)}
+.pconc .tarjeta span{display:inline-block;border-radius:8px;padding:6px 12px;font-size:14px;font-weight:700;background:var(--tinte-lila);color:var(--noche)}
+.pconc h2{margin:14px 0 12px}
+.pconc p{font-size:clamp(18px,1.7vw,24px);line-height:1.4;margin:0 0 16px}
+.pconc .dato{font-size:17px;background:var(--tinte-azul);border-radius:17px;padding:14px 16px}
+/* Recorrido */
+.ruta{padding:clamp(16px,2.4vw,30px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+.nav-sim{border-radius:19px;background:var(--superficie);box-shadow:var(--sombra);overflow:hidden;align-self:start}
+.url{display:flex;gap:8px;align-items:center;padding:10px 14px;background:var(--tinte-azul);font-size:13px;overflow-wrap:anywhere}
+.url i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--cian)}
+.menu{display:flex;flex-wrap:wrap;gap:4px;padding:12px 14px;border-bottom:2px solid var(--tinte-azul)}
+.menu span{font-size:13px;padding:6px 9px;border-radius:8px}
+.menu span.on{background:var(--violeta);color:#fff;font-weight:700}
+.zona{padding:16px 14px;min-height:190px}
+.zona .mig{font-size:13px;margin-bottom:12px}
+.zona .tarj{display:flex;flex-wrap:wrap;gap:8px}
+.zona .tarj span{border-radius:12px;padding:10px 12px;font-size:14px;background:var(--fondo);box-shadow:var(--sombra)}
+.zona .tarj span.on{background:var(--azul);color:#fff;font-weight:700}
+.cursor{display:inline-block;margin-left:6px;vertical-align:middle}
+.lpasos{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lpasos li{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:17px;background:var(--superficie);box-shadow:var(--sombra);cursor:pointer}
+.lpasos li i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;background:var(--tinte-azul)}
+.lpasos li.on i{background:var(--violeta);color:#fff}
+.lpasos small{display:block;font-size:13px}
+/* Geoportal, conceptos y catálogo */
+.geo{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px}
+.geo .lista{display:flex;flex-direction:column;gap:8px}
+.geo .lista h3{margin:10px 0 4px}
+.geo .lista button{border:0;text-align:left;border-radius:14px;padding:12px 14px;min-height:44px;background:var(--fondo);color:var(--noche);box-shadow:var(--sombra);font-weight:700}
+.geo .lista button.on{background:var(--violeta);color:#fff}
+.geo .vivo{min-height:72vh}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:18px}
+.ft{background:var(--superficie);border-radius:26px;box-shadow:var(--sombra);padding:18px}
+.ft p{margin:6px 0;font-size:15px}
+.ft .r{font-size:13px}
+.ft.c{border-top:6px solid var(--azul)}.ft.c:nth-child(even){border-top-color:var(--violeta)}
+@media(max-width:1100px){.cifras{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){.esc{grid-template-columns:minmax(0,1fr)}.lado{display:none}.barra{display:block}.inicio,.ruta,.geo{grid-template-columns:minmax(0,1fr)}.vivo{min-height:380px}}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.op{min-height:64px}.reloj{width:68px;height:68px}.reloj b{font-size:24px}.marca span{display:none}.logo{height:40px}.logo.ontic{height:48px}.minis{display:none}.logo.min{display:none}.cifras{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Pantalla horizontal: todo cabe en una sola pantalla, sin desplazar la página */
+@media (orientation:landscape) and (min-width:900px){
+ html,body{height:100%}
+ body{display:flex;flex-direction:column;height:100vh;overflow:hidden;font-size:clamp(15px,2vh,20px)}
+ .cab{padding:1.2vh 2vw;flex:none;gap:1vw}
+ .logo{height:5.4vh}.logo.ontic{height:7vh}.logo.min{height:4.6vh}
+ .marca b{font-size:clamp(13px,1.6vh,17px)}.marca span{font-size:clamp(12px,1.35vh,15px)}
+ .nav .bt{min-height:4.6vh;padding:.8vh 1.2vw;font-size:clamp(14px,1.7vh,18px)}
+ .esc{flex:1;min-height:0;width:100%;max-width:none;padding:0 2vw 2vh;gap:1.4vw;grid-template-columns:minmax(0,1fr) clamp(220px,17vw,320px);grid-template-rows:minmax(0,1fr)}
+ .esc>div:first-child{min-height:0;display:flex;flex-direction:column}
+ .vista.on{flex:1;min-height:0;overflow:auto}
+ .panel{padding:2.6vh 2vw}
+ h1{font-size:clamp(28px,5.6vh,64px);margin-bottom:1.6vh}
+ h2{font-size:clamp(22px,3.6vh,42px)}
+ .lead{font-size:clamp(15px,2.2vh,24px);margin-bottom:1.8vh}
+ .pasos{gap:1.2vh;margin-bottom:2vh}.pasos i{width:4vh;height:4vh}
+ .rondas{margin:.6vh 0 1vh}.rondas .bt,.acc .bt{min-height:5vh;padding:.8vh 1.3vw}
+ .inicio{align-items:center;min-height:100%}
+ .cifra-ini{gap:1.4vh}.cifra-ini .ci{min-height:0;padding:1.8vh 1.2vw}
+ .cifra-ini .ci b{font-size:clamp(26px,4.4vh,52px)}.cifra-ini .ci span{font-size:clamp(14px,1.9vh,22px)}
+ .cifra-ini .ci small{font-size:clamp(12px,1.5vh,17px)}
+ #vPreg{display:none;flex-direction:column}#vPreg.on{display:flex}
+ .meta{margin-bottom:1vh}.etq{font-size:clamp(12px,1.6vh,18px)}
+ .reloj{width:9.5vh;height:9.5vh}.reloj b{font-size:3.6vh}
+ .preg{font-size:clamp(20px,3.9vh,46px);margin:.4vh 0 2vh}
+ .dondeb{display:none}
+ .opts{gap:1.6vh 1.2vw;flex:1;min-height:0;grid-auto-rows:minmax(0,1fr);max-height:46vh}
+ .op{min-height:0;font-size:clamp(16px,2.7vh,32px);padding:1.4vh 1.2vw}
+ .op .fg{width:5vh;height:5vh}
+ .comod{margin-top:1.8vh}
+ #vPreg.resp .opts{max-height:none;flex:none;grid-auto-rows:minmax(12vh,auto);gap:2.4vh 1.2vw;margin-top:1vh}
+ #vPreg.resp .op{font-size:clamp(16px,2.6vh,30px);padding:1.4vh 1.2vw}
+ #vPreg.resp .op .fg{width:4.6vh;height:4.6vh}
+ #vPreg.resp .op .sello{top:-1.4vh;font-size:clamp(12px,1.6vh,17px)}
+ #vPreg.resp .comod{display:none}
+ #vPreg.resp .preg{font-size:clamp(18px,3.2vh,38px);margin-bottom:1.6vh}
+ .res{margin-top:1.6vh;padding:1.8vh 1.6vw}
+ .res h3{font-size:clamp(18px,2.8vh,32px);margin-bottom:.6vh}
+ .res p{font-size:clamp(14px,2vh,22px);margin-bottom:1vh;max-width:none}
+ .concepto{margin:.6vh 0 1vh;padding:1.2vh 1.2vw}.concepto p{font-size:clamp(13px,1.8vh,20px)}
+ .fte{font-size:clamp(12px,1.5vh,16px)}
+ .lado-in{gap:1.4vh}.marc b{font-size:clamp(28px,5vh,56px)}
+ .esca li{font-size:clamp(12px,1.6vh,17px);padding:.6vh .8vw}
+ .geo .vivo{min-height:0;height:100%}.geo{height:calc(100% - 12vh)}
+ .vent{height:94vh}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="cab">
+  <div class="marca">
+    <img class="logo ontic" id="logoOntic" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaIAAACuCAYAAAB0vgmgAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAHMMSURBVHhe7X0HmJxF/f/S7IqE3O077d2AUTRKye1dwPbDjmL/KyokoVgQC0oRQUVPSW7fmffddncpBJBAriWhWbAgKmCjKR2kSkuhh4T03O37f74z77v77uzu3d7t7pXk/TzP98ll3zLzzjvvfOZb5juRyBSA2z7rVduz5NgtXbH/JyUb+/y2LtK3pYvu2NbF3G3dppSt3aZ7TM9Cd3Zfp9vam3HjvWm3pSe1q6UvtaK1L/uFtp7s5+M96S/GBzIfmNnZ+Wq9nBAhQoQIESLiro7s466e9apXlkSbt2RpaluXuWprp3nNjsVmzr0o5voyuCSWJ6CyRNSXycucVV3unKuWKLl6qdu6svOVeG/mN/HezEBLT2rpYY7z+o+HxBQiRIgQeza2dTa9ZVs3PWb7IrZoaxfbsrWTvTK4NJZzl8Xc3LKYu31RMemUk0pEVCL9WXfOFYvcOVcuduesXpSL96U3tvamNrT0pqyWvswxLT1ppNcvRIgQIULspnglzd65tYst2rmI3eNeEnOHLoy5OxaZUnSiGUmqJiJd+rNS2lYrcor3pm+L96SWzbo4NU2vb4gQIUKE2A2wIRN787ZO9rEtXezuLV1sG2g8g0tLTW2jlTETkSZtq7rdOVcslppSvDf9r9kr0p+etdw29OcIESJEiBBTEK9k6PHbu8w/uRfPcHctGZvmU0nqRUS+tA10um2ef6mlN3VL/PLk6frz1AJ8oDiEYus7+u8hQoQIEaLOkBpQl/mhzZ3swV1LzO3g99FJpB5SbyIKStsVi9y21d27Wnoz97UNZD/c3t6+t/6co4FpOLMYEreaJOsSwn+hHx8XuJG94suTb29Z2flBiCQcTlp6Ux9suXBh6DsLESLE1MPGbnzg5i5ytXuR6Q4uMasKOhirNJKIfJmzqhsIaVO8Jz3Qdnn3gfrzVgMadd7FsH2PSVIuw8I1ScZlSPxYP69RmN3fjVt60t3xvvRFbf2Zp2Q0IQRuDCtL3Hhv9vZ4b3pxvC+dOHr58tfo950KaOlNHdrSm7lYPkcNAvdo7Uudot8/RIgQkwiw9mdLN/v+tm72MkS/6aTRCBkPIpICUXdXLXHjfelnWnqSPz1u9ep99OevBGO69X8MiUd8ElJiuyZJAxldoJ9fT7T1Zo6I96Yvbe3LvOyHs7cOVN9Wvpmy7QoZafhCfEWq48i+7Fv1ciYzWq9c/Omjrr2kEM4/RoF7tF21pF+/fzkQw/oCw+I5hsTTodQgWDxDjMTFkYi7l97GOii2zqdIvFRyj5qEr6GIP4NQYq5e3kQgGnVeT5r5USay3zuDOEdSQ5xNjcSD1LDK1H0yCn+RIb5If666YUeWHLa1i143tCSW27W4lDAaJeNGRJ6ADwm0hda+7PKWS1OH6u2ggyH+UYrEEyZJBkioIGCmo1icr19XK969wmmO96R+Pmd192YIW28byJY8y2ilbaX37Cu71sC933OJeKNe7mRE64r0p9U7K32m0Yi8R2+6SiKyT5RaL3ZCqUFgskYwv6YaImLIcUzSVXKP2iXlYqPjW3p544UDDxRvpFFxDsU8SxD/DdQJ2kVJyjVL6jt5xSSd8G9V39Co4C6PvWZrN373jsVsfaP8QMPJeBORLzC4t/SmdoLZR28THwxZn2WIP1OsCekCmlHKZah+PqMjBzIz4j2pB46EgRPC1MvUvxYBMj4SFgn3pW94X9+SA/TyJxsmhojE/OHfeyjVCEzgCOZXV0dEwoGJnX6P2sVxidHxTb28RgJPT7yNRvlXKOJ3UszXMZzaBYP4VO9TanLGq/qGqkauc+art3XRywaXmDvKZT0YD5kwIgIzXX/2n2+/PFHWZ0SaOr7IsHjFJDATKH0hxQJklHWpYf9Uv89oMbvXibWu6rqvHgPvSAI+pLaVXTdMds0oJKKpK3saEUWjCw5i2BIM2c/CoG3ipJTSOk1NqTsRuYtmvWFrJ/sthGQ3MhhhJBl3IurNuEeCn6W/84bDl2ferLcLAEetkxnmW5Q6WvoyyovtmQDEz/T7jQatKzuX12PQrVagLeID2RsP7bMmrWYUEtHUlT2FiJqaFryFICvFkP2CMl/BeKDXY+pLXYno8fbYa3YuMn/vXjSjhBjGW8abiOZctdhtHcjeFF/G99fbBUCbF36dIXvX6EjIF9CMMi41EmPSjCC5a+tA165GmOOGE0nMK7uum7Wo/Q16nSYDQiKaurK7E1FT06I3EIN/k2Fno/T5jGncmDpSNyJ6tr3pDTsWsWshCalOChMh40lEMOC29WVvOHRJ+dk/ODQpsneMjYR8sV0GHx+yRh3a3ba6+5p6DLhjEfCZtfZnPqPXaTIgJKKpK7szER3U3BFlKHErw8lcbWPG1JG6ENHaZeh1g0vMP0wGTciX8SIiGITaBrI3VvKHUJT4roqMq4dKDfdwXBRN/EgvpxJaeuyPtfZ7OfTK1L/RAgEMrSs7n599ebpVr9tEIySiqSu7KxHRZutQRpw7Y3Jg1svbfaVmIso50dfvnESakC/jQUQQmNDan/3roRUixEg08T2Gk7vqQ0K+wAwpu4UYiWP18soB9l6SJrIy9R8vkQP1QNfFet0mGiERTV3ZHYkIR61PM+Q8vSf2j5qISJGQed1k0YQgOALWKu1aHHN3Lom5n+hPuC0ru9WsHLSCMoPIWAUiw1oHuv562Arn9Xq7AIjRcaaJ03XShAoSI50uJU5KL68sXHeveF/qKlh8qtd/vEWGtfenztarOJEIiWjqyu5GRNRIfJxh+/k9tW+MmYhyKfrarV3sdxOpCe1cbOY3xwPZsdjcta2bPbu9iz21pZs9eUzPgieP6M0+He9NP9e2snMnaAYgoMm0DYx9cFaaUOavlbaGIMj6PsPOYL1JSAYsIJGKRKrLbXfUqtRrW3vTL0+UWS4obSu7oM2erBRROBEIiWjqyu5ERHJtELYrLm7fE2RMROS2R/be2k2Xj7cmtNPTeHJLPeLpZk9szrKurd1memuXmd2cMb+xrcs8yF2GXufeENn31GXL9ov/ZtnrZl+5KNbSlzw13pvKtvZl0q296e7WlV0PH3n1EnfO6m6ZGaDaDANy0FnZ+Zf4smWv09sFQDH/gWrUepNQ1mXEtvXyhgMQUbw/s3EyEBGIClzI/nGyRNGFRDR1ZXchIkI4ZUjcrcYM/f57joyJiLZ2sfdv6zaHtpchi0YIbBEB+xRt7WYbtnaZj2zOspO2Ljbf81yWjDm3WWtf+uDZl2fePbsv9d14b/rheH92o9SUYOZeZrCRA47MKZf9y1GrymtCjIgzGU4N1Z+EfE1o5I8uCElEsOPsJCEiEJV5Ivspva4TgZCIpq7sHkS0eh+KnL/u6SQEMmoi2tLNWrd1my9C9mydMOot0vR2MWyUxx7Y0kVT27sPepten3qh5ZfOkS09qaXxga4HZTi2lgBURset6rweLWsvqwkRJM5tlCZkYsfSy6sGk5GIZLv2Zl46YkXqcL2+442QiKau7A5ExLD4MsPJodL77nkyKiJ6+PSZrx5ayq5qdO44CDYYutAc3NLFXtrWzU7bumhGTK9LowCpcOK96dNae9LPt63uHipk185U1oQMfpaJU7n6k1DapWT0mpCPyUhEIDBwt/SmL9XrO94IiWjqylQnItqUmMlw6uE92S8UlFER0eZOdm7uwsaREJj64P67lsTWbulkwj0uUvWWCvUGLE6FrQ3aVkOG6s7rj0qlXqufA2CI/6gRmhDDaZdiu0MvbzSYrEQEMmf1IrelJ3WGXufxREhEU1emOhERZCfldi8l99wzpWoichfFjMGl5vpGbeWwA8Kul8TcrV3m3dsz+JBIJDJiB2s0YG8huRtpT7rsbqQM87PqP6gAoaVc3JwQenmjxWQmImWiS62btWjRhAUuTAQRYcxPitFu+eGNrzRy5p0sU15jJUa7wFrwm2oiSCcbETU3d0QpEtvqP3mtRfwtJErbejwkRhdD+cN/Q5A5YWsnu9ZtkDYE5DZ4oblxSxf9LmwfoZc/GcGI9WNowPp2Jts1JQlZddmHaDITEYiMoutN/65SBGKjMRFEhFDHe5nB+ynil4+XEGxdQhG/vRH5yuCeFPP7vTJKym6UEMPqIyjxvWomrJONiAgSl06cNgTjldpipkAEaZci/hhF1u+JwXspEpfp7T0OspIZ1vB7O23rZh9tGAktkWHZO7d00c/p5U5WUCzOrn9HkhtEDVLDqinLdhCTnYhA2lZ3T1gU3UQQ0URBae/1H4zlPRFP6uVNJkwmImpqajcosu+qvyVlOFG7PpskNcQQf4Ui/ixB3DaJ9UkTi0/FiDgW1jJFIqfup9d3UmFrN3usEfsKDS2Judu72LPbMvQYvczJCth2uBGaEEViEBv8LL28WjAliGig0433pl86vD/9Tr3+jUZIRLVLSESjIyJGrBMbU5fyokyyqW0U8b+CzzkWa3/zrFntr6pGk5xU2NJpnrqt28zVe28hILadi9h/t3SSo/QyJysoFucoTaieJOS4FNnbSLP4vl5erZgKRAQCA3m8L71cr3+jERJR7RISUfVENHNm56sJFn9qrL/OF/D5pFyC+I3E4J+IRsunIpsS+K848I2DS9n19Q7XliS0xFz/8mLappc5WUGQ9fN6a0KwSyvF4hXSlJivl1cPTBUiApmzqsuN96W+qz9DIxESUe0SElH1RIRx94EMOztL71NfkeMKsrdRo6MuvuYJh3vRjGNgp1WdSGoR8AlBTriNafOTenmTFdQQP6u3JqRmK+JFYjSGhABTiYikia4vs/7o1eMXRRcSUe0SEtEoiCjKT6nnGFJOQNuiiD+Omq3P6uVPSUA+uS2d9CFYXKqTyVgFMiUMLjE3bs7GqtrCYBJgL2oksvUnIegsznqME2U3jJvdn26N96XPAyLRj40GU4mIQCCKLt6b/vXMzs5X68/SCIREVLuERFQ9EVFplqt3kFNQpK95J2vmH9XLnrLYtqT54B2L2Ms76ugbgsi77YvNH+hlTUYg1P46iux0vTsOaEIU8bWV9hOKL0++Pd6XuePIay5046uzpn58NJhqRCTrCeuLesZnR9eQiGqXkIiqJaL2vSkWf29ktJyJky7F9Yu6nRTY2m1eWE/fEGTM3rnE/PdTKVrTLH88cOCB4o0E8V/WXxMCEnIexc2Jd+tlAlp6U4fGe9N3Q9YB2EOopTfTpZ8zGjSEiOp5rzIiTXT9mReO6MuOOaFttQiJqHYJiag6IqLI/jxFou4JkX0B/zVF9iq93CmNDV3mQdu62X8hvFonlLEIBCcMLomt29wZm62XVQ0g6oMaiZ/qvzcCBx/A96eIr6i/JpSGD/ZhaiTKBmi0rsocEh/I3gEkJAc32J5iIHurft5o0Agiivemtrf2Z4ek5lLmeD1kzhWL3XhvpuG56EIiql1CIqqOiEyUPLUxdQCBhfDOVtbE36eXO6WRWxo7tp5BCnIN0iKa0MupBpTaH6fY3g5pRBDiDc1NplJv8N/VW31WJOTcjbGA1EUlaF3pvCvel75LZhrwBzhFHkMtvakT9POrRT2JSA62A9lVs1avftURPU5bS1/6oeG2zKhJ+rNyj6h4b/Y0/ZnqiZCIapeQiKojIoqs01XUrX6P2gV8zthI3DDl1gaNhK3d9EIwpemEMhaRPqYu8xXYVlwvZyRQJD7HcHIjkJBcb4PtlxHiDVn8ihA3FQnVWxOSewnd2dSUmqmXCYj3Jd/e2p+9EzQgfYA78uqlbuuq7jH71OpJRJABobU3ld+i/PCezAda+9I7q91QcLTibcOxdk5P55uKn6p+CImodgmJaGQiUv5mfkOj1g/FKGwVk/6IXu6URq5z5qt3LGYb6hWk4F4yw80tNb+hlzM82l9FDOtMip3tKvWNanDvRa43py9s0a+oBWT6BW+lRv0diYrUnFsxXsD0MgGtK7PvivdlijWhgEitoC9zf7wvOV2/thrUlYhkBoTMucH7t/RmTgZfln5uvURG0fWlr2p3R05sORaERFS7hEQ0MhGZ5kLEMM+VXl+7wJohYvA1xrSOWXq5Uxq5zmlv2tZVn2i5oaUxd8cidv+2TGyGXk4lwApggvgiyLsWJKFCw6chOuRRQi6oizMbT0++jRr8P/UnIbn49bbp0xeWzdwtNaGB7J1zrijVhIICmsjsVYvKalMjoe5E1Jc9L3j/mZ2db2rt77ypEpHWLFDv/myupSf1+WC59UJIRLVLSEQTTUQZWBR/oV7mlMfmTtZdL7MchGtv7WQX6WVUgmH8qIkY1nVK86kcXSKjz7DzOCGiJjIiJHU4MfgjEPaol1GLqM7h/B2h9rKazGHSJ1RZEwoK+GHiPc4X9XtUg0YTEeCdly5m8d7Miw010fVnnz18IFP1ZKZahERUu4RENDIRMSZwQ4kI8aV6mVMeO5eY/e5FtRMRaFQ7FplbdmTpu/QyyiEadZqxwW+p1kfjaUaPjJWMELLiBPFH660JxUgWfFl/N03rAL1MwOzL+TtaBzJ3V0NCIG2ruiFS7W/6farBeBARIN6bOX/OlUtKrqmXqLZKX6KXWytCIqpdQiIamYii0YVzSq+th8ACVr4DNS/cPbIoBLG1y/x1PdYPQRaFrV3sMXdZfMTU4k0x26DY/s9oo0oUiTiPYwwpzKsHaV54FEXiaRUEUXrfsYqsP7Jv2L8CCbX1p98Z70/fWS0JgQARtQ1k79DvVQ3Gi4giq4/bB3w5o3muUQlE0UkfVepretG1ICSi2iUkopGJiCD+o3JuhtoFcsqJddVsDjilsC1tfmRrFxush39Iklkn/apehg5zOthPk/+JjZKEfPFCox9iTQveot+7HAhJHUUxf77eESwxKn1CN8I6JL1MwBE9zqzWgU65WFUfyIYTGQzQm/nvrEXto87BNm5EBIELPamjWld2bm7U+iIVKp59vO3yxIF62WNFSES1S0hEIxMRNfh19ba8KAEi4ut2u7DtXUtjn3cvrl0bAoFoOXdZ7BN6GUHEmmyDEefO0WpCusCuptSw74B1QHoZQSAk3s+wXXcSUp3c/kslEoK9duK92jqhaqU/C/nXBo8Yw3qi8SQiwOwVqVNkmHeZ6+shKoouu1ovd6wIiah2CYloZCJiWNxUrcthdLKbEtH27tjn6+EfggWsYJbb3o0rmsxAgzGxc3etJOSLl8PtymnT2suuOzGMXxxNMd9YbxJSmpDz16am8lmjx6oJBQXWE7WtzIw6pft4E9HhyzNvblvZdSNkRtCvr4uoKLod9YqiC4modgmJaOKICLZpJ4jfr5c35VEvIoJ7bO0yh03RgqZ3vJ+h5FA9badqHw4rv+jSB4l2fJAY9ov1LAtEfYT2nw8+uLwm1NojDonDYtWxaEIBOfKqJeAfmfREBJizquugeF/mBW9Bat1FRhEOZNe+89Jk2bVZo0FIRLVLSEQTSEQk6RLD+rVe3pTH1k66tB6h29UQEUBlTkjtAGbXG3lsAnuzy10Jv+eXQUjHBxkWm+uuCUHHJs6fo9GzK2aMaFvZdfZRv7qwZOAarUwlIgLE+zp/PueqRkbRLYbEqIv1ckeLkIhql5CIJpKIwApkn66XN+WxpZNt216GWEYrQETbqyAiAMP8SwwnizIo1Caw/ii5k0b5KdToOJphZ0P97q0EOjVFzvWx/TNv1p8niLb+7NlAIvrANVqRA11PSuj3HwkTRkTLlu3XNpC9olZNsKKoXHRDswfSNW0qGBJR7RIS0UQSUdo1ifUhvbwpj61drIRURivb1fohd0uWnKnfvxK8nHJ1JiO4ly/68bGL9GmR5PWUnjnidhZ1I6LVi9yW3tQVs1a3v0ovYzhMFBEB4pcn39e2qmtjw0x0q7ph76K7x5r+CBASUe0SEtHEEhFD4v16eVMeW7tKiWW0AuuHtnWxl7Z0M6zffzgozcjZVW/iqKdAZzax/adYbHhNyMfsFc6Z9XDcQwh3vDd986F9S8quT6qEiSQiwJxVnV+tx0BfSRQBpMa8B0tIRLVLSEQhEdUd2xYTt1bZuZS4WxeR591l6HX6/UcCjlpfZTi5a7j0PhMl8NIpdq6bOfP0qrexjvelTpSDVY1EoLZEyDzUtnqRoZcxHCaaiGatSk2Lr8r+s5aIweEE0gq1rezc0tKf/qRedjUIiah2CYkoJKK6Y3tH3K1Vdlmt7raFLc+77fFRExGAGNyud2BBrQLmOIz4H/bfv70qTchHvDf92XhvGjaSKxm8RiOKBNJPtw6MLlJsookIcNSK1My2lV3rgEz1e9ZD5ELXga4n45ePflv1kIhql5CIQiKqO9y9htzaxXVzew0+70bcMRGRzL5tJK6ud/qdsYrUhBD/bSRy6oipinTAepd4X52IqDe9ZioSESDen+loaBTdlYvdtv6so5c7EkIiql1CIgqJqO5wI65bD8lFcmMmIgBCyenUsG9uxMsbjUD52OBXV8qYMBJa+tJfl5pAf+ngNRqR9+hNPXBkf3bYzBE6JgsRzWpvf1Xrqs7V9Rj0y4qKohts7R1dFF1IRLVLSEQhEdUduUiuhFTGIkORoU3bI9tr2qgpGm1vZtj5TyNeYHWSdDESV0Qiq/fR61Yt6hU1JyPEetN/Onp1+ewNlTBZiAjQ1pP8cOvq7oZF0Uk/1Kqum0cTRRcSUe0SElFIRHWHTii1yFBkqObOCdt3M2TfW680QNUJBEqkYMVyb1PT6BONBlEvIpLrcXrTl0faR5dldzIRESDem/1aw9YWFUx0K/VyKyEkotolJKKQiOqOocjQszqhjFVykVxVC1pHwkHNHVGGk3c34kWWilwM6+Jo4qJ6pFavGxHJzArpX+j3HwmTjYggF13rQOetDY6ie2V2r/N/etnlEBJR7RISUUhEdUcukjtXJ5SxSr2ICACaEcX2fY3VjNQiWGxY3Qi1j9m/FQSk5amHk36qpfgZDvHlybe3rep8Sm3rUFpOrSK3zVjZ+b+Wy+wRtwUJiah2CYloYomIIjFXL2/KIxfJfV4nlLFKLpJbod+/FsAWDww79zRmXw8gIXsXMaxRp9GphMNWOM3xvswj9fCJ7E5EBIivyibqQdCVZM5Vi4GMLtDL1RESUe0SEtFEEhEkPRV9enlTHnUmopfciBvXy6gFNOq8iyHxFOw/pL+UsQpk7GZYDGJs/WzWrNGl0BkOLQOdb5FBBmUGrtGKJKL+yb8NRLWAVEVtq7qurEfWibICz7uqa+iIvtSJetlBhERUu4RENJFE5LjUsP6jlzflUU8iAslFcsNujDcWkKj1SYrsTfXJviBz0b0SzNZdL8y+zPm/eiziVGuIMpuO6Et/RC9jJExWIgIcsSL50dZVXZvqoTGWEwiKaFvV/bdD+8pv2w4Iiah2CYlo4ogIyqeIr93tNsbLRXJzcpHcizqhjFVykVyHXkY9QBA/g2FnsBYyktkbkNhKo9ZXYSmvXkatiPem/1gPjci7xz36/avBZCYiQEtf59cbFbgAAgTRMtA5oJfrIySi2iUkogknot1vh1ZALpJbqRPKWAVILRfJVZ2bbTSght1u4rG+XAfyxr1ECP+ift96IL6s/XWt/Z0PSMd5mYFrNAJE1DaQvUMvoxpMdiI65BLxxtaBrv/MadT24mqh65Z4X2qOXjYgJKLaJSSikYkIR62M2ZBMMbs3EfXrhDJWyUVyu3KR3Gf1MuoF0swXjTaSTm4mhcVGMPHp96sX4r3p06TJqR4EsKrbjfekrtLLqAaTnYgAh/en39m2suvJxkXRdbttq7sfPaJPvFUvOySi2iUkopGJCDXZH6vFelNZbJdivskwRKte5pTHYGTwpzqh1CK5SK6hUR0UOalqO5lKppp81ow2dDOpveL9mUvrMcCByMzbl/GyM/qRMBWICBDvyzqNjKKDYI+2lV0lwR4hEdUuIRGNTESmmUYM81zp9bULmPywITJ6mVMeYErLRXIbdEIZq+QiufVuxD1CL6eeoEgsGamjybBvZL+Am/h79OvridkDi9/RVkdTE8zoZ69aNFMvpxpMFSI6ur1937ZVnVc2MutC28rOXHxFpiiKLiSi2iUkomqIaGEDiSgDFp4L9TKnPNyI+6qhyBCQRwmpjFVykdzP9HLqjL0o5ulKZjpPE1pHDadNv7DemN2burYeviEQaZbrzfwh/ptlY1pgO1WICDB7efLDbau6Njcyiq51VfdN4Jfyy4xfnjo2JKLaJCSiaogINCK7QUSUBD/RnYyJUW1EOiUwGBn8kU4mtUguktuSi+Sa9XLqDYrspToZKZ+Qsx5ja7Z+fr3RclnnB1sHsnVL7Hnk1Uth8PyBXk61mEpEBJDZyutE4uVEEsZAJxCGdO7GezI/qUfUXkhEIRENh4MP5vtTzP+rlovo96hd4NlMPPrlHZMeuUju4zqZ1Cq5SG6VG3HHnMm6GlB65msJ5v1+qKSnCa3BTQsbahqUcCN7ta7uuqxevg61fii94Yi+1NF6UdViqhHRUanUa1v7O+9pWBQdPMcVi2CTweWz+1Mfb+1Lb6hH24REFBLRSKCGdb4+Sa6XeFpRj17mlIcbcd+ci+Ru0smkVslFcp/Ry6o3QA2mSNwVo52uiew1hFiH6+c0AvG+zDfrYebxRQ7Gq7pu1ssZDaYaEQGO6Omc1TrQ+USjouhA2lZ2q/atQ7uAhEQUEtFIMFHy1MbUAcR2TWy/GNs/M6odpKcEdkV2WTqR1Cq5SO7pbZFtY3K8jwY0yudQzP8xXiT07quWNMd704/XI5OCL3Cvlp7Ut/WyRoOpSESAeH/WrpdmOR4SElFIRCPBNMR8ZaHR71Efkfc2rIv0cqc8cpHc672dVksIpRYZigyNaU3MZAWkkGld1XlTvSO+4r0Zd7Rbg+uYqkQUcV0IgW9oFF09JSSikIhGwrRpnW+iWPy7MUmbQWyICt5FDTFmU/6kxWBk8AadSGqVXCQ3lIvkaprpTya09mcuqPeA6QUpLNDLGi2mLBFBu16eOrptZdf2egV+NFJCIgqJqBqYJPWnxqT68QS0IiIemmE4Mb3sKY1cJPdhnUjqKKfq5U01xFdmj20dyG6rx0Dvixx4B7IvxPuS79PLGy2mMhEBZIaKOpo7GyUhEYVEVA1IVFzQqMg5XyTREedB07QO1sufsnAj7t65SO6KMiRSB8ntWnfgztP0MqcK2lakPi6zR9d5oAQnerwvc7Ve3lgw1YkIFrrG+7L31SPEupESElFIRNWguTkLe6rtKr1PfUUt3nceMoz2WZHIsv30ekxJQK64ocjQjlIiqU02vcZ1Fxz7ivuFr66ZcmTUtjJzTOvKrm2NiOyCe84eyLxDL3MsmOpEBJh9eeYd8f5sw3Z0rYeERBQSUTWIRp3XUyTuMBusFYF4mWS2ESQWHXwA31+vy5TEUGTodp1IapFNrx5yz//Ec+6XT17nnnji87vmz586ZNTan/xM2+rujfXWhEBkTrQrFtctb9TuQESAlp40n8xRdCERhURULUyS+gYsLSm9V2NE+aT4wwQlfjkDX3AIxokD9TpNGeQiuZZcJFcXrWjDawfdn3ziOfeLJ69x581b686fv949+eQX3fnz156ulzuZMLtf4JbedKptZefORpCQvGd/dn1LX7Juu9ruLkQEaB3IXtPIha61SEhEIRFVC4QWtlBkrxsPrcgXCO32Fve7BIlHCOLnMYOfRQzrC3r9Jj2GIkNZnVRGK6AJ/eTY59wvnaRIyJf580EzemHr8cevufkrX3n6ML3siUbb8kVGa1/2P3LA6S8diOohMONv6c+m9LJrwe5EREesSL6nbaBzsG2g9mept4REFBLRaMCQNdDQ6LlhBLYXh7YwCWhlzhaKrJthzWVekPVPhvlNFPE0M6xvEaPj/yHU8V7D6JgVjfJ3jofo7VWCXCT3uE4u1cpLrx10f3zsc+5xniakC5DRySdvcOfNW7f2+OOf/uYJJzxZcYvn8cJxq1fv0zaQObe1L7NuzhX1y5qgi8qvlv3b0cvbX6PXoRbsTkQEaOnNfKO1P5urx/PUU0IiColoNMA4+TaGkztK7zfeYktfUnkBjQ3EHnfR26sEuUjuK7lIblAnmZEENKEfH/us+2VNEyonYKo75ZRN7ty5a/8yd+66tkZs4z0SPt55+qvjfZnPtfZlb5lzxeKh1kbOwmEXUYiUW5H8nF6PWrG7ERGgtS9zX73XbdUqIRGFRDRaUMNZ1qjcc1Nd9LYqi1wkl9SJZjh58XWD7o8++WzeJ1StnHji8+6JJz7rzp27ZtkJJzz9idNPf7ghW44HAUk32/rSc2f3Jm+es6pbbR1QZuCpp8itHgY6z9XrUg/sjkQUX558e2t/Zl0j/HRjlZCIQiIaLUxkxSmyn2n0uqKpKHpblUUukosNRYYe1AmnnIAmBCSk+4RGIyef/BKQ0ua5c9fcMnfuU+d89av/feNxx933Br1eY8XRy5e/pu3y7gNbezJntPam/zXnysW5OeMUKgzrY+IrO2+f2dnZEJLdHYkIEO9JJo68amlJHSdKQiIKiWgsgEg25avR77tni95OFeFGXDMXyT2iE085TaiST2g0Aua6k06CyLpnh+bNWwe/3TBv3pqvnHDCmpPnzn2Y6vUbCYcvz8xo6c+eJKU3fQMMJm0Dnbnx0IB8kX6hlV3rWy4VLXr96oXdlYgA8b7srydLFF1IRCERjQ2nv5ohcUMjk6FORdFbaVgMRga/q5OPLxtfPeSe98nS6Lh6yYknPueefPJG95RTNkJwwx3z5q351bx5a3/rybVz565dMG/e+pPbli/9Rkt/sr2lN31NS2/q2nhf+rfx3tRv2vo7751z9VIZqSYJoQ4D9WhEpvHpz2w+vDf9Xr1d64ndmoguS82BOk2GXHQhEYVENFYgxN/HcHJLaKIriN5GI2IoMrREJ6EXXjfonvep+mhC1YgipZeK5MT5z8pjRy2/0G1dlXUh4i0o4JfRB5NxEwhOkMSQbniuvd2ZiACwB1RrX2bCo+jmXLXYbV0pd36dtAiJqP7PXg8iAhDEv6fCuSFqTC9jzxO9fUaEG3H3zUVyy30S2vSaIUlCjdKERifr3KMuvdCN96dLBo6JFNDC4v2Z3lmr21+lt2e9sbsTEWwX0TqQuXs8TarlRGplvZkf6dWbTAiJqP7PXi8iAjDEfxSSkRK9baqGG8lduOn1rnvepyqvE5oImWxENOfKJbDr6h/Hg4QAuz0RyVx0/B2tvZnnJ8xEB2070LkB2lqv22RCSET1f/Z6EhGAEX6G2q9ozyYjvV2qBmhG4oPPL5/7tZdLyGAiZTIREUR5xfvSf4aN9PT2axT2BCICxHtTHUdec2FJncdDIBlrS2/mVlj8rNdrMiEkovo/e72JCMAQPw80o8ZtoDf5RW+TUWP+/GeWQBCBTggTJZOFiMCZHR/I/AFCxfU2ayT2FCKSJrq+9OqJiKIDLTfem/6sXqXJhpCI6v/sjSAiAEXW1yly7p6oNEATLXp7jBrHHbd6n7lzn7705JNfliHXOjGMt0w0EcmtC/qzuZbezMWHL29/s95ejcYeQ0SQ/ueyBW9pHejcPJ4mOhUtl/lLfNnkT7MfElH9n71RRAQ4+GC+P8P8D5CodE/zHeltMWYcf/zTXZAVAUQnh/GUiSQiCAtvW71o7ewVqa/AjF1vo/HAnkREgJa+9Nw5q7p31ON5RxKZEQM27etpf5Nej8mIkIjq/+yNJCLArFntr0JNHe9liN/GcHrHnrLeSG+HMaO93d33+OOf/sK8eeseVIlMS0liPGRCiKg/q2bK/dkXZ/enW/W2GU/saUQEaO3PfBU00Uaa6WSUXn/mpZa+zDF6+ZMVIRHV/9kbTUQ+KE29FmP+FYbFTWpLh93bh6Q/f82YO/cJNG/e2nvAVOdlRBhXGXcigjVCqxZtj/em/nxkvz3h21nsiUQEaFmRObK1P/O7I69eUvfFyrB5YWt/182zL5/YScZoERJR/Z99vIjIRyzW/hpqJNoY4jeZ2L4dngkSp5pk9zLb6c9dFxx33Fpz7tw158ybt24npOnRyaKRMp5E1LayW5prWnqzZ+ttMFEAImpbvWijXMi7elFNcqR0yqfO18uYrJA5BHvSP433ZZ6F7ObwDGP1H8kEuJAXsC8zFO/N9MT7ktP18iY7QiKq/7OPNxEFMW1a+5sYtr9FEf8hMfha34ekNKZyWzrodZ+8oj9rXXH88Ws+fcIJa28/+eSXBufPf6aENBoh40FEMLgdebVMwHlta0/mkMkUxjvz952vbu1N/ynem/5Xa1/mH2OVeG/6n/G+zM2z+7Pz9DImO45alZoGCW3jvZnb21Z2Pg/vCrQaMJ9WIiaYUMA5cG7byq5cvDd9b2tv+vI5Pc6s+LJT99PLmApgOHNWjC6VxFFPUffMTG4iIhmnEc9uki4XRRPf1csbX7h7GUZHEyGcIsRNavAsQ9at/kZ3DItbGOJPMZzMldZ/cor+hHWH67p7zZu35gfz5q19AnxHjSakRhIRBCOAr6CtL/tUS0/q23N6OqeE03pPRrwn84G2/uzZbX2Zs+I9mZ/HezN3g7YDhCQFohx7MzviPenftvRnz473p89s6Ut//T2/Em/U7zXVYCLRYmJxDkP8jHoK3JMa1v/p5U0mMCTe34hnp4Z1Nm22DtXLm2wwjAveQZB1KjPEmfozTEbR698wzJu3vnnu3KdWnnjicy8o/1EpidRDGkFEUgOSfoLsE619qXPet6qzSX++EFMDoC3NWdV10JEDmRm+xC/PmvFl7a/Tzw0RIsRuiuOP/9/Rc+c+vWT+/HWDaiO85+sa1FA3IpJBCLBR3mK3dSD7dEtf8qdtqxcZ+vOECBEiRIgpiOOOc191wgnrYiec8PSP5s1bc/9JJ720o15RdvUgIkhS2jrQuSvem34o3pM+PdSAQoQIEWI3x/z5606bN29tav78Z14+6aQX5DYPIGPxJ42WiKSfABaiysWo3ZAle0drf5q39KdPmkxBCCFChAgRYhxwwglPHnzCCevi8+atuW7evLUPzp277gXIYwfakgoDH1ljqoaIIOAgHyE10LmupSf939ae9J+OvKwzfmRf9q0TlRUhRIgQIUJMMsybt/7IefPWLpw7d/3PTzhhzdXz5z+3/eSTX3RBa1KifEy+BgXy7ssvdltXqWgoX8tRa0rA37MI/D7bW/rSfW392V+09aUTR6xIHa6XGyJEiBAhQpTg1FPXvu5LX3rqXV/5yprZ8+Y9e/hJJz1z1Ny5T35m7ty1S+fNW3vnvHlPPzpv3pqH5/xyycPx/vQj8d7UfS096c54X+ZzsOp+zoquw1svT85uXZF9F6y10e8fIkSIECFChAgRIkSIECFChAgRIkSIECFChAgRIkSIECFChAgRIkSIECFChAgRIkSIECFChAgRIkSIECFChAgRIkSIECFChAgRIkSIECFChAgRIkSIECFChAgRIkSIECFChAgRIkR1iMXaX+NLJNK+r348xGRA+74zZ4ZZyQHHHbd6n5kzT5+SbRGPLNtP+9721s+pHqv3Cb/bxuDoo9v3LbRtZJLsfwbvuJb+MokBgxvF4kmK+CaKxC4atb6jnxNiYkGi1gcIErdSxP9nIiuuH9+TcPABfH+KrBUUi+cIEqdGIqfup58zmUERv5whvpUi8TJFYgeJJo7Uz6kWKMq/RhDfTBHfQFHieP14iLEDY56F90OReCkadZr14+ONadM638QM3k+xOFs/NulAouKD0NHlhyr/5ZcTw+qjzfYJ+rk+gPEpEhsYdlyTZF1m8LP0c0JMLBhy7jRJxjVJ2mU4dTedtpDo59QKQjoOo4j3eP2mBxtWZ6XZVzRqzcCGnaBIXCb7Gm2fpp/TKFBkr5L9FDsuw/YgIdaU2jgR48QfTZKCurvynWL+Hv2cakGxOEe2BRJbGRaf0Y/XAsYEJqjjPIoTPxhJ4DzS3HGYfo+pDIadHpN0wnsaOqi5I6ofH0+QJutwiuw/x+hi18TJtfrxSYL2vWm0410UWfdRZO9QA1axMOTspJg/gZvtd4M6H7y6QETqwyCGdWbweIiJByPJO9Xg5bgE8Rebmy84VD+nVpCo8yH48FSfgYE+tY0a1v/p5wGoYX88Rrry/YuQTqqf0yiYpPNBkyRdhoUL9aU026afM5lBkLW6UP90TUSEceLLcnKC+FaGrM/qx2sBNvhP1MTHHlHgPDhfv8dUBsOiR46dWEwoEWEsPkOQ2GiS7CA1xC3UcCZnf8fRxKcYTj5nYn+WlZKiNBz/bwEDC8gmHLU+HbxeJyKKrNODx0MUYBiJjzNs9cFArB9rJKghEiZR7xMj60L9eD1ADXG00jKgr8AgmXKBAMtpX/D83kcqhRA+bkREED9DtUUSSPkPTU2L3qCfM5lhGjxbLyIihH9RfbN8A6XiaP14LaDI+h20M8M8VxD1vpUUfpf9EvMv6feYypgMRESR+JxJstugnxBk/Tgen6RmaLPZOpgh+ymfbEwYSJC4gxrWRRRb57Bo4kqGhDeb5vLjZVg8H412vMu/R0hEI4MaiZ9SxF8CEwioxxTbP9DPaSxW7wMfQ6yp3YhGndfrR+sB0syPChKRP1BizEuedSKJ6OhI+77QDrEm25jV1D6lSAjADN5VPyKyjlPvgT9PjURdZ8qUpqYd1JyNgrwddx94ULN9GEXicRhLKBIPzGhKHa5+z0ZjTYuMWbNWv0q/x1TGZCAihhOnMcT/qt5teTP5pICJk5mYtGOqGSxF/NeUpl4bPAdmjBQ7v8qTFcm6xEj2+ceLiSjrUiy+Hbw+hLQXX6TsxXKG6BJj4Yn6OVMdzBCtytQSnPXaLsXOpubmbNGHOJFENNVBDf7TehERRdbn1TfL19Ook59cNgLRaHszQ/xeTwO705y+EOnn7E6YSCKCiL1JTTxBICRaIKpDEUgSOseDXqhhCSiyTijYc1Ng0rjNMDqa4JhORCbi34DfmcG/yZB4hGHxDEU8bZrpMh1v9T6E2F+gmP+HIrGOIfE0RXwtQ/w2GNj0sylNzCQGv5ghvj5w7oMUia/PmtVeNKMymzrey6I8SQ1+PTP4C4SID0IdiGHD9S8yZH+WGPwamKWpqCExN3g9gGL7bwzxZyBCiSHxY/itubkjClFoFIlV1KsHQ3wNReJpbCS+XRwhs3ofqC/413xtgWIxRJF1M0XWKmLwX4F/zj8boeR0YvBPwIeqnk3eez3D4iaK+DGF+ypQmiIUWxYxrD9CRFwsZhumuRBRZC2FZyREvBXOY9j5NEV8KUPWrRSJmyFYoPhO7l4mtj8CsyeGxDP5tjWse6BcjBMHFp9fChOJllIi8ic41hXB6LSRiIhF0+9kBj+JYvGA3w7QPyjm/4ByKvVTxuy3gMYAfa7wXvhaGuUdvm+TYevT1BAZqp71BT1YAcKjKeVzKBJX+G0B92GYP0Ex/wq8o+D5AIL4N+BdEiTWMENIHynDUH9+P8P8WYb47wixD9P7aCRy3D4mSsYJ4gtkGbIs2fbrwSrhf2NBmMg6ffRE1L4vi/J3YmydDO8f+ioxrL8TzC+W7weLJxDipn4VDGYYi0MYtk+myPq3fAdIXAl91NzfOkA/ezgg1D6dYus/KjiC31j5encvqCvF1lcpsm73xo8roc9UMqMi1P66GLbfzRD/JXyvDImniGFdAt88REnCOTONziaGxPuZYX8TSBfC92PN/CiCxKUwDmBsfRq0M/3ePmQ7GPaJGL4hIG6D340NcZppdMzSzwWMRERNTe1vgDoTQ3QzxJ+iiEPb9sD7nDat/U36+QruXqTZPowY1heIYV1DDf4PinmWoeT7COFHwSSFYfGE1HBpaiZcMYOkDoe2I8g6Vb8bKB3Q/xn0C9lXxTPwjTFkf6xc3wNgnGQmFp8iUfFH6EfQnyD69OCy/acKQOVj3mAgtR3k3K2f42NWpP1VDIlbfK0oRjvdGE19Ho7ppjmG+U8YsRfDOWrwddyYnHUl/61/xBSL82MUHNvJQHBE2o3RLpfh9JVF50b5KRDxoc4B35UXSIGTsj4U29mi8w2+Gu4NHy2chw3+U4qdR+X9lXZyEsOpdep4l8sM57Tg9QCG7EfUDM7ehqPiU2A+kIOhV89CnZVPDcqjyLoWOhlcDwNPjGRfKPjZlMRkHbLuDNrtgpMfzj34YL4/Nfjf9OdT10Id0y4zrG8F60dR8pgY7fZMps4gIc6RjCTlxy6f08i8Qz4HSd6p2iLjUkP81zAWxIrvw3+oHMvF78FvO2IkroePPXiNDsPg7yg4oPkrFIlthf8nXfBF+ucOR0SE8E8wnNxcqIcvysfFcHIXMfgX8wX71zXbhzGcfFzdV/mAoFz1d8Y1o10HwXmMpB4M9gvdJAXhrbL9tLZQ71f2mz/qa5AYST4eoxkXvicYqCkSFxYi87x6I2cra1rwPv+aWKT9NRSLn6l2DvYlVZZ8DpS8RR+UGLK+Pzoiat+bGoksw84G+K5U3wLxysRORSLCRuIshpwX4LnV+apfev389+iA9pJrKgGIhyL+L+j3DPEbYvu3v1k/B0AI/ybDYrMq068rlNkJEbn9+hgCYMROyjEp0F9kMAxOv4jxAgbnmCQ9H8ziMbrIpTj1FYKtS6AuMBbk74+cfx54oHijfn+MxYcJEhtUgI3fDjBOSWvSZoo6SqKKhyMimKzCxMUk6V2qL6rnhPqrscm+JHi+D5hww1ikvw//e1ffL/hmUy5CHW+Ha0ycvguemZHU48F7wcSAYN5v4uxWvV/IOhiipJ/Dc6ixpLgdZrBlromzmeC5VYMQ60Oq8tChky41rPP1c4KgSPylcL70BZUQkRpY+OYY7R6E4Ab/o1L+JXgp9k35+2HxVe83kJ0M89sYFjdTLB6DDsOwkyciQi6A8MOX5eABgwtJPsmwdTPD1q0MO3LA88yC+Rh5gsUl/gcLogZGJ6cGIHiR9nEEWSnVmKARWtcGF3xCUAZEE3mD3wPwG2Odb4HOqwaJ1AuqfH4LzED85zdxOt82YJKihP8ZZt7+cbnWSs4+rFsZmCiijhwgiSEGvHBPOOdlivm/4d4wU1LPYMsOBg5mv46grXidXTp/KXKeVs8DAxkQEVdEBOV4zwnaZlBrI4h/Tz0j1C81BNqpbFtiP6R+V++bIfsX/jXlYBgds3zioYi/DLMkOfjKukG0nvifT2bDEZGJ0wnV0eF92g/I9kX8LoY8Zze8Kyz+B9pEvuxpF7zDxM5aVV/oa3KWv4vh5E6fEMzoAkVEiOej5mTfNBbmNW/Q/At9MjlIMb9d9TOYkMA1cG8YsOwB/xp5HRaPy37pvQc1OfD7v9cvVBs/EDSZMJL6rZp0OYOgLTBs3cKI82DhObIujYqiCRlo8qMhIowtYVI14FJir8Y48TZ2oMDEsI5jmN8N96CIP6bPgCGiDtpADbb2baARgDmNIv41+C7k5A/xHwavGQ4wOaMGv05dZ11bbmKDmxOfYTiVk+MLth8AbQPqKjU5zDfBtQQlzg1ewxBPFgZiGzTo31DE/8Iwv5fh9P98Tdg0xHzVF2Sfe8Uk2RfV9wvfoXgICEO5Hfg1wfvL9iKpzbJPIetRhjreD/5F+MYZEU+o9nM26BOa4YiIGuIij2iHYDIClg2YCDBsX6OeRU6sefE1EOiUGpTlYfH3g4l4K7wPM2p9kmL+sqqHuAr8/mpSoSwQDIm7VHuKIiIi0zppjHblGEk+QbDVDRoNjBfE4Fd7E7kcaOvBayiyfy/rhvgrtNk64W1AZgb/JkX8YYp5e/DcqgHEUxhoki6sA9HPCaJaIoJBkGKnAxuJ0zAGLQRURTUzpMje0NyceDdcx7B9lpqNwO/8X/lymhIzCeI/YijxMf83hlMr1CxVmreeBNXdP0Ywv9qf3TKUXJy/xrC6g0QknxXZOanOIv4EiVofMnHyw0ojkwN9Lmg+ZCRpK9KRJN0Jv4FaSg0gNNFDiNJkAKgp8TE/Kkh19uIIIIbFRXLmooJBnjYMp0idh+dh2Pa0s1S+PABCyfdB3eS9MRCmuNM3TRUTkXqPsr5Y/J0h+2lKLRmmXSAi6Qe84QDPXAEmN2pwj8ihfcSlfrmULiQU8bv8OjHs3OofKwd4bwUisjZD8AIxxKVFkx0vSGM4ImLYESa2t8CAUxgcV+9DEV/h1QPKeC6YCYAi+yo505ZEBZGB4gqExOfAPEaw6CJRa8nMiJpkBImIYsdF3gJfGBgZsm9Q7QTH7X7//jCrZti+Vx5T/Xgdnm7NzpcfICL1nE4GPlCCxAUU8SH1nLLezwaXPzBkX0sMMA2L4/3nIdM4pQgIQrW7ie3b/PPl8aj1yWqJCE9Pvo0i51GlhQB5Fi+9ABOkJCjEHw1qGpI0sP0Xb8Z/i74gk2LxK0mSiG/WNbZKKCYi8RvdFw19GiaqStvid0+jxdGW8A2puopn/IEdY/sIiPb1Jrw3xmIFLSseX7YfMewv+O3qE5F6f+JmYiSO9c+F7x5M2apPOjf7vwOYwS9WFh37GejjwWNgzqOI75RjCHIuCB6rREQYJ9/GsPMc1FknVTWW8t95E791wXHOpM7XYIJDkbhP116JDGDxLAHN1sHBY5WICOpEEb9evxf0A4r5RklsTR2/Ch5j2P6fN/b/O/g7WH6qMd+XBUXWVYUOnXQxLnxY5VANEakH5j8tuk6GDvvXSa0lAb8zzM/Kmy+QeIoh/r5yNmBYuwQdXg1ych3MIvAVQX2jagA/WT4HhIoa/CH4kFW51vmFWSqUYd0D6ip8OOrDcveCe1CDP+8RnOv7a+TLQOLmPMGxtNchjtsH/Cv6RwQRQtAh/bapSETKF/e/qKcFFY7DmgvVkUAD0s0WDAnHn12bxNlyyIGXSPNBMRHJa5+D9SAwqIKvyNfwCkQktbVr/foDITIsBv16E2J9oahcqVUqDQGeT33Y5THDcGI+ETGDb4G2VQN40tMmYIKS3GgYopUQ5wOViAjaPhbLaD4s2QbfL5i7RJ6IpJ0biZvyRIv53yLSWasAA1LwfTFkF4gIFYgIZqWF7wHaQuQHKnkc2+1e2dLsw3A2b8r1ich7pu7gdQzxBf67BX9RkAyA7A88UODg+fJ3ZF2o+ovUjIqICGP7I9USkUmyX5AalwqjLgmP9omIIf7w/vtn8n3ONNMHy3vLSRHPwncJGiWIYTgx0BrUpEZs830wI2PZfgyJAagPxfxXeropeO8MOzvlN2JYmVl+mc3WwXICiPhqVaek6/sjmGGd6H1vW4hR/L505IlIvaMvFx9t3xv8PvIYEsVEhJMPyP5gWEWakg+GxA3qOv5i0HdZiYgoFpb6PekilJTmsyBM4nwPiE1O0nH6I/7vBItuICKGizU2ADXEt2V/GAURQT/0J6RByEw5SLwkiTJqLQkeAw1TjkOIP0KnpUhdAiIISvxIdXSPiDT/g45iIoJZi12GiLIuI/Y3g9dFowsOkoEIXuYFn4iwwc9SH7QavDzN5A8msk4N2mlNnPxUQWtRJirVIX3xZ8nyw1jnvwiCnO95s1ApEGAQrJcPipzL8x894j3w2wziHCl/U4P73RDxo18HkGtnkLgAiIJhnh/Q9Y8+SEQwI9fNIOArC2p8wWOAgllBap1bDvHaRyciYljz9GsBQSIi2MpHPFKjI6HKlESzC2Mr3/EBKJr4rt/u0gaPkxWzZuhERKML58DvBNnfCA6clNiXEQKzetWXdCIKAmZZ4BczsfgZw+KPPqEFiQj8RWqNm3d/ZF2l3ycIYlj/9OvDgIimixb4HUjBr48ceDQiUh8oL/RzLMoQkYxAKzJRQPBCgUCLiSgIyCzAED+PYhusCP9Wk6BSIoqhjrdXS0Q46nzJm0Xfofc5gCQi6RvhDwbD+mElvlffQRmkgcRjDPEXYLCFfiKtB0o73Aq+zeK7VoIM3OlVg6no0wcxZXqS7T9EDf4QmAsZtp6HZQ+FMlWb+LN4IA01yPL7g/cqhyARgVm++Gh5IjJN6wD5bpVGmbfQBEGx+JOqg/1y0YSnAhExpPxZxOCbmjXSANDmxPG+WRYCiPzfCRLnKv8W/4fvg85fg0WnP4bBJCJ4rDIRlSK2f+bNkBlHTaod8OsWETaYC32fFkPOGmpwHo36k/QxQs1KA2YTbSago5iI4ANRC1tHIiIA2GBVJyoQEXR8mJ37swPV+HD/lPShmM2qQSFCozDYwiyWb4eZmBKZJ2ujJzsp4svzM2WUmJsnIsS3QlSJXi+Acix7pIaT0odFED8PnlHacXGyWMOL8lMoEndBlCFD9qYZdKk7g4FPqzCIVSYiSXZ36/ZxisFMWisR2S7MHPVrAQUikjO3vPlSfURK0wK7L2ilwetkZCXmrxQG38rpmyoRkTR5YfHf/OCPU5sJclKF/xcTEWiXMCGA9qXIAht8bgZb6k1UeAkRUex8xSMG2b7Y6Mib1MqBRBPSlKv6knB9ExvU12vfcSMi2pSaKSNGsfUAPBMM0vCs6p0oXxf4Z4L3Gw0RMcLPkAM/4jeVy6nnExHF4r/BQRQiSL0ydjHEH5I+FNnf+YMykhHz+72Ixjv0QbEy2vemSFwuiRELOeELAiwY3rsdAg0tXybUrbjM231TYT6YqEFEpAhZPAe/gxmw+BqFAhGJskQEvkqItM3/jrgiIsSf0c1iALDKgPlejT0FIsI48Sn1DYPGyH8A4yNExrFm67PU4C+p95gsWaxemYjcvcB6hJvFZzDiN4JvnmH+XKCvDkKapuAV8HyUWEt9pcIbT14kyHIqR0GOABU153/AMFMXFaPmYDal1gB4Pgwk/mnuf54seDREJH0u2JZEBJAPFrW+QxH/tyID6PygHUnf0a/hHJM4nywioig/RYUjW58HOy9oJSAyxUzA5AW5s3wiggABpA2yPpR5j78inwuLJ9GBHW83sfOIGgTEFoxFPtoLzEMQHaXaQUbTPUUQTzLE7eo0Imk6uj14DDB+RCQH8y7/d3Dses8pOx9EBgava4IcVZhvKgy+9qiJCAAOXobtTd5AI/2C/vsMEpEkIWL/049qYyQ9BKHpzOA/qaQRARF5vgyl8RmJq4P10kENvrJARDyHmxbKAQZ8pH59xoOIVJSf83SM+lp98hXwRzBknwd9xP/W4PmD9xsNEUFggTSFIf4onp54W8nxAhFBEEU+tBxSM6nvnK8f8wBTBhTztJzVI3GZfgzCi7022qSbvitBfaeNIyIIlgCflOwPhphffI3C8BpRFghne9DHJolI/m7tBBdD/kYeKhERAHtkrcbKQoSg7HeIPwgTx+D5gEpEBL5GisWzakyGd534i4lFgkTFz2XKJyyGdN+gD7Wcx7qGkeSgP2FnBrf186oCbbYO9T8sOVjDgIP4R/XzACqk1Td/SCLK2w5HIiLWzD/KpI9HhdSaWJyjjhQWXcn1M9AwSECEkj9D3wkzdGp0HK00JuWsJ8haGLx/JYAduDDwycigknU4AFg3AtkiVP3A0Z24EAhJzkpJ6s7guSo02ve18JW+g7d6H5EMCCjRPE3seGHs4Efhz+p+gyARmSRZwUdUDRHJ8OL8IECjHV/zyM2b4RSHRRNkfV8dlwPEFnhHweNBBImIImsnxiooxQespyqQXrH4RGSizriKHFSTI1gvQSNnyo876CMCX1ieiKJ8DpVRi+oDBZv9cGn3qQHkO3rTHERvFZNybUTEcPYkn0ClNi9zgPnavOcjgmfVstnD81ZLRODTU+8VCLrUbBswzT0U1Gykj8gLfSfNHXL9XO0IaESIr9RNlNB3fX8l9MvgsUpgyJLBMDKTetPwyWvHQkTwPqicREOYv3Vt8AofPhFV6yMySVoSEUR/wpKH/I084GgCJtqeNabgIwLA+i2ISoa1jzC5hwkGaNQYiy/rkXk+KhERNcSfVPCHdTvGC4/wrTSFCZdwKxERAEgX+ALO9VwYG4FT9POqAjUgswL4aRTBMOz8NaqllYfYdXh4+QHKjym1iZD2vClleCJq35thp0+9fBl6/XDhQ5QLFn9WONezyXqLbGHhp7LLtu/LMEQzwUcnNZw1MZwsCqyQM2lDnBkL+IGUk9j/YOVq7rJEBCAywk4NkmCu8QdCaoh89BqAYscjItnxFnk/7wULGoODWCkRQWYFbzBC4gXcpAYPcLCqwAj+NTVQKf8XNSzLvxYiUoihtAEphv13f2Hk6IkIfET8anAcw+/Q0Ri2d/nvHxt8WfC6Iv8ZSeYjG8uhOGqOD2JtgISBjmH7FX9yEJQCESXjyiyl6uMvNmUHtmNYt+L1UZhlriuKPsPO1YV2ENLB7k9yWNOCt0CeLd+XURSsEIiaKw5WkKbqVfnKy28lsdzX2im2H0eoPe9oHh0RqbBzHLW+o+osNfZtfv0MLE7ziRUEeUFBPgJmsxGJCAJXYDmBmjzaJYM/xXaH+jbEY8FBRwYHyBBniOxybq00IKmB161I+kHAQAemeKWhlUbNQQZ20B7UZMK+o6nJNoLHC5DtJ8ukNDVH9U85vizVzwxibEQk+5YMVqBIPBr8HQB5FCni96tncoomyJWICHzx+UlvmSw0DNlnqPvZLwXNgSTa8UFvW4nHIZS++KrKqEhESFyvyinOPal8rgIiPXWNaK/p0y+QC+SDAL+malPwoyXLWp1GBMy8GXbu8QZP3yb9vLc+5ja5hoOkvMFDkhD4b04J3qM4fFvOrp8EGyYhiWMJ4jcpYlEzbmo4HXCNWmUNfoPMECP8TgYL55rst8BMSb0kqE/q934Z4EArDFCS0NYW6ggrncUDoPLDGhT/GorE8mqJiKHkR4sDItRHTki2qOGlSVK1kSQUhsWtsP4jRro2+1qbagNYJV9QVQms5QjUnxHnKblmBCdfOYhkZdg8zGyC96YosZwi6+vQYfK/y+dJ5NP1j56IisO3YfbDUDLv+4NngDRPOMpPIVhma9jokyM4S/X7BlFI8SMHVtcok3kb0j8NR0QxbB/h9SF1Hyzu89bxPCYX5eWP8Z1wzET2e+V9o/YPg0QkQ+kRv0Ouw8Lif7Bg2TS9Ba0VwrcBJk5yT9vxCEdcC5ME8D1S7E+2Kq8jKkdEEEWq6lasEcVo9gS1hkjW2Vu/xW+j2FGDsU+qmEPmjzshWg2uAxNItUQUj5y6H5ULJ9VgLQkAMu0bTpsydXYOeqS7A4JC3h4IwVXBTMoEpNYRXXDIDGNBDCLWcHPi3Thq3caMxEnFJVYGEA1k9pCh0Mj688wyYd/+dw5tiY3EfaAxQHmqTPvdFFu3g+83f74cv1IPKPKCDOJ88UzCqdRuo9anKeZX+r6xsRIRRcm5XhvItXQHR51mOXmctpAQgy9S7ZrapvtXKxGRZ4G5Wy1+tteC5QBcH3Bfqd0jsU6aS5GdDt4PFuGq9ZXKb4ej4kpYaAvvJBa1ZsAkPni+j0pExEjqem9c3AQTwLfgJANfD5j+vW90CNwZyo+l+qzM+GKIs+F59t/fOgByNoKlQ32bqavK+SGrBqSFYSh5p/IXKab2O64Ub7WuSVKDYBssvR6IyN6gVvX61xdW3fqr9SEtkB9rDpFtKtu3t+rdc8IVzk9JX1CwHDAp+TPLkjqq3zdGo+KD/vnEsH6tOgKcDy82WZGIYDEaRcIjE0m40OnuAcIMnqcylat6+8+looCcqwmyV/rlwW8x2vUb/7oDDzznjRSpxW/B+suFm96aIiAVhp1NXpbzMm2YBjNNUUJZeKZCDjsIwa9ERIX9iCiy7/NXmwNALTdxco0qT5Xj10/VA+zj/M96gIUOEnU+4LcNRUk3WiZKEVZqmzj1p4KGoMQnIhg4TZJcpUxWvi1cDh4bwbbOsLNO1km28WI47pkKpeZ9pW/eVM/h9w2vzfMLWmHBqPqNweLjwEJEsLETBOu5/Pfk9031Drz7F604h3fLkPO0aisITbYDRATrn5SvQLVNYR2R9AWQpDIBe2Up60TqMYLF333TmDKdJW/zfTXEsPoL18gMEBWJCAA+T4rsu1TWAfVuwc/JcPIZbCQuhjVZ6rdO8MnJhds+GLJt5a/z+0RBIKhiBltUEhJeCWrdiv2AInJxa7kovmj07NcTQ8g1MeXLvNA1aaf2DfBj1IJT/33758PYlVnva2ym4cyXExJvMXvwHoqInPXeJKOIiGDSRpB1o2oH2W47qcGfYtjZ5ZU3RIhdYvYs7EfkDOmpg2CA99cSqW8S0kDZL8DfynRpF2njADlRN8RFauGtyn5QaCOYKMpJ+cl6UmOGnLvUAlmn2EfUnDhD1d8f36G90i9DoJYK3/bGHAgOo+3TULP1WYbTO1RfTg4SJB5gRGVAgS1fghPkMQNmEAQlvkeRtd7Lm/aCzL+GIbcUfw4ZiV/OUGaSEjVcLkST64DkWqDbGBKQ3+tZaWeUf4t1NCq+GowcAeYE84nK1Sa1hxelYP4sLMYEW2iwDACEdEPgQCH/mHeNzAMG+aisItWcRnkPRIF4ucJerBS+7QPi9KWWo/InvcSwXSacffU+OGqdzDCHSJ5nZDgrtlbIjiz3dOJ3MiSe83JHFRGfjMAx+DUq95hsl8dhdgHZoP17y3tgDvntIIedFy4r38Fj5WafKnwc2kDmKFujR7n4gNmvbFvIYYbEv/Rcc9JfaPDrvHxuEDIr3x3cF/LnlUurooNEF0D+PZkvUGaaqBAcInNbIfFIIZeeeBrWPPnHwURGDL5c1hVyekHusKgydVJD/Ey2r7y/uCq4DgICOCjm3MsLJ/uf97zQftfHYmqdDOQ5y+eiA9+ClmvOMC54B8XWRd491H0w5BuUfS6pzzxhFisjuyCnHfQbL9ccwFuguELdS7bNXcGMEFA2ReJ+eS3mz1Es/gFaIZhEqAH5BmVut5eCiYQRsga8PqTauUxORh0wEHr59dZ5ue/+kl/mYFhn+r+Dibn4SncvyM0GUWzB9wVtDPnxqg/d9nxsBmSPEM9B/kfITqCfowB+mQ7QQh8Nlgl/EyQWzixDYCbqeC/4PPwclN67fYaSwjoY8JfJtpSDrKP5Otv3hl0HGBIQni6DpIKA5RtKM/byYWKZ/xH6xF9hXZd+PoBh0anGEfFk6ffTvjfkgWRI5pBUfRTLez/FouLnsdjysrkUQSumKpPM8yTKFxMk7vH6+ytqYS9M+K2ihbXgw4Ln0jU9AKzBlGOZ7GfW//xJGfipKLKgj71AkH0e/CbXj0X54nyeT5mXDsT6B2hm+r3rgPa9papnOLN0di0HUDX10Eb54pqtQ+FY8PfyaN8b2J5MhwSd1ZyvQKZf8Fa10rn8uoxGAzQEPRcTfLiUKud6rYAIQHjGmtTdMUCZNWBF98S0axDlV+2Df6ywYLUcZF6zZuvQWiO+YNYOCTLLLfwroDofyfBw9yr/rKUTvxB7JmQiWDnZ4ev1oAAI6AIzutJqkkVZD0KECBEiRIia4aWfekiZrK2y6+SoAem4Sn1cIUKECBEiRB3Q/iqC7BuVv9C6Jxj2DSZnCM1XSaFlxob/V3xtiBAhQoQIUQdAFCqBtUoqOhhMdH8B3yckGvACHHbAbgL1MRWHCBEiRIgQZQDBTHLDP0jJg8RGYsgArz/IzPQVNugLESJEiBAh6g4IbIEUUZCeLBiFGSJEiBAhQoQIESJEiBAhQoQIESJEiBAhQoQIESJEiBAhQoQIESJEiBAhQoSYclD7izQyx1j73vF49fnkJh/a94a06NMIp4VkpSFqQ/ve5fY5mbyAcFm111GIECHqhva9Tbnvjb2aGFafOb2QCblegDT/sOiKIv47fT+jqQCZRNOwErBZGkX8IYqsByiyfo1x6fbLezj2UvuXVD/ZYIY4DRboTfbBXW1eyHso4ldibBVtzBhi8gM2ZkSo3ZzM/eyggzqiGHfn94Taw9C+LyWplTPoEpcZ9rNRb9+WeoKQ7GFqj57FkB02v3ldPUGp0wbpyDG2313PjNX0Te2wDfgd3n4xOYr4E7B74kHsEncGXXy0fv6eCtg1Vm4gh/ggMfjVsG2Hfk4QkNkdtnVQe6pktlDD/rh+zmSCiVP93h5IOdXHJgfAikGI8wFCUh+ErdUJ4V8kxPoQIeKDalIQQu78jDlsqbGDYnGRfnwygGLrO7D3D+yGTYhTtEv2HgO1yx7soMrXGcYCuRNkPUGIfZjafAl2sBQNISITp+/18jCtwW8s7DRZK2A/Dn/DLYbEBdNgZ8bmhUcxws+otP/PnogZhhNTm9jBlsHODtz8i4qDNWxSxxD/g9qtk2+DbeP1cyYb5F5EcqdcPlh5G+vxBYmKDzJk/15OkmiXvyGj2nBRZmLm9xLU8Y3JrAWMB0DLYDi9U00kUiWbzk0GmCj9wxhd4srdTlH6/frxPQKwoZjcaRRZ+V1U64nxICKGxb3w8VEsnlC+rvqAIcfx9nZ/EPbq0Y+HKAAb4jTYwpti8TP9mA/YHZbh5BMwKIC5FjaBmwoDJUPWj9WurmJoegPM16MFRdbnGYYdMhX5UwTtzv/GMGy2ZsldaL1B7fv6tXsaQDsnhvgTReJmGuVf0Y9PBlBkfx42FoVt1GHTPP34HgGKhaUyuPJ/wbaw+vFaUSAi2EFQLNSP1wMFIuJPzJzZqW1YNzY0NS16AzPEHxUR8ZX1NPntqQATKsPJu7FhfaueE4ZGgxqJn/pENNEaEZjdGE69rLZytl8myPp+kByB7OE3uesrsk8ovjpEiEkKRUSLQJu4Amz9+vFa4RMRw7ZLo/y7+vF6IKARPV6vyDxKU6+liP8GSJpgfrF+PMRY4O41kv9oMoKixFyGeW6iiejgA/j+FDt/BxJiOOkytPCz+jk+DmruiIKTXv89RIgJB8PWp8HezbAQUpC4AHb1ixG56dJA5OjyYcms2fosQ8JhiNvqOp5EqONz+nnlECQiZljf0o/DzJga/Afy3l4ZJuZpQqzD9XMrIU9EiD+mH4O92E3Ms9TgHWazdTD8ZiIxF8owkZUyiThVvyZm8E/AvvMMi//Kjx6Je0zMuaqj2sfdBztQYBOLBByjmKfhGSjmPyhn5gQHsolEysQiYxLrQ/K3po73Msy7YkQc65/HCP8m1Nn3n0AbMcIXMGwJqDczRGvwvgxZn5W/I+GYmP8ASDR4PAjDWHii7APwLMROUiRSCC04Xj8vCLl9PBEp/917bZGELc3VGe37EiLmyzZV5ZfVrE3DmseQBe2TVnWwHBK1PqmfB2BIfN97pnPVL+37Uiy+6vcREuXfG8mshw3+E/Wey0+AwJENzwTvAxz9+nEfLMq/BCQE0tzcEdWPA6ghzvbqBm0rBWP7I/p5PmCPmfx36LUrRdbpkUhljT6Gkm9XAR4p6Ou/g9079XOGR/veDPOfqD4qMrK+WAjSzI/SzwQSo4Y4X/VV+wvwG5RHEf+u/3zEKG4z+a3L/q2+lXLfAEPi/eqeIuV/jz7AmsEQXyDfu+Y7hL4mr8EiQw3r/+A3CMyA/qvGDOv8cv5hqLOJ7Q64ZwxZZTVE0ChJ1Pq5/IbhftiCsdEhJFEUOECmceq/L+jDcC7F4tsILav4HmQ7yjbz+oYadx0wr/rnUEMcnW+TCgFjCIn3e/3EpnCeutdp+nmAWJNtqP4kUrjZkn3QRPZ7oQzV33k7BAzp1xXQvreJxflqvFPjMrRvJfeEfO/YslTbWHluge+r6ERKz4TZ/XKGk7tmsKWu6Tk3Z7Al0mQmOzbml5f7sKlhnc+wPZS/jsC1i12GnV2VGiIIRURgRuDbKVqYb3wANvhZDImnwHENkXumrBM4FbtchpJPNzfbhwXPr4ThiMhE2a/NYMtchlPPEcM6ERuJm03SuQ2eJ0a64fedBIs/BmfqMbbYPsj8pQpSwByipWRbHWQuc2NsyVP+eQzzsxgWzytH8SIXdkmE8xhOD0GEHTx7viJwX5I6CtouRqEtsz9EaMH7GLI3xuiFLiMZxz/PxNkbZ9ALwfTyG2yIb1Mk1s1gi3MzpMMV2sZ+kRkd34JBEaOOm0ya3TyDXSjfKcPpXQTxx5qa7LcEy4YBgCH+iInTW9W7VJGM6prkLorE14Pn+8BR6xyK7HUwWYHy4fngX6lFRx05wMvJBEn9Fupg4vRtMBsvugcWh1Bk3WeS1BbV5zrl9dIkjMUgM/hPgucDTJy9Cxy4jGSegCAa2AgMzKRwPfQXr0+tGM4US4zUiVAnhjNPNGuDHiAWzczw2mwnRJ3px31gLD4DgQrliIhh59MMW0+apHunfDbvu4K6MmRvpUiUTNgYtr4F34NqAyUHsQtditMbpnuDbDkQZF1gkqTnF3JS+vHhgNDCYyiy7jdJ55D/DmYwKBsmofYmEpgIAWAwo0Zyg2q/7EWw3gueM0Y7c+obha2rnUEYZOEdUGRdaGJH9i1oU6+f3qq3ewxnz4b+D++W0s6iyNNDDrzkjSbJbpHfB8n8JniM0tTRyqEv+4RDjQ5uksymfL8n6SGK+bOx5kRRoIwKVsjsVPfMlgQrmKZzEMX8vzB+yL6d79/gN7e9rbfb9/VI5Hn1bgvvjeHULor5v8tZk2DiCZNYhlND8K2p+6tvh2Fxt3+eClZQbVIuWIHKMYBvhzFStq38DpZCv91OkHUvbAtRdD7NvkuNR92wa+sibCQuNknmZdVW8HtmiBriadRkvzd4HWD69MTbCAQTed8a9DX5rCQr25cQ6wPB8zHm72FIvOhHRsO5cnwhnTtMLD4cPDdCkbhcfXCpx+Gjx8DizdKO3K52+etyqWF3FF0kG8D+AUTUmSS5hSBxAVyHjcRpFPNfMeK4jCR3GYYz7KZMPhExxLdinPiU//vBB5y7PzPsO6DDwoNT1PFDb+bwc4btnfIDIanfFt+tPKjB/1OJiGANiBehBXb1VxhObqcGX8YQ/xHDzgPKf5V2URRmowoQCg6BFeAEVgOeuJkQ68fQXoRY0gFMDOcTvu+LYusfMJs1jI5vyTbFznYoE/whhtHR5N+XEH6UmtEmoT5/NnFmjXrR8CE5eSJimN/olbtO1d1+jGLrfIJFN8P2LmWasf8Lgz4MCLC+RZIicf5VqJO9zL8fgCL71ypIwL4DG4mfIGR9nxjWmQzZ0rkN7/gQzWxGookjVXkwAxeDsAskQeJchqxL4f3MIClPaz1uH4rEZfAbxeLvukbEcPJa5WsTgzDjlX0IWaczLG5TjvWMSwg/o+gaJO7yZv7bGE6tZzi9mWL+U++97ACfDdyTGE7F7ZFNZMUp4ruUxl+syQJoU2Kmioi01+jHgqDN1qHQf8E8F422NwePMZJ8XJpvDd5PUOJcaFcUTZxLEV8rJ3k4WXRvpYUlZf0psq6FdsAG/wGR2onzh+C5Oijid3rvYhdtTszVj1fGcfsQJB6Db5lh8QTF4mzvO/4BNaz10P4MJzdBJJ5/BfRbhsTTXl991CTpZ02cehS+AyIntfaQ6Y0BDDl3wASVInElQfw8iu1/w3XyneNkJlgTKFsFWaRd0ASCx6D/MSy2qG9ZFBMRaA2y3ws5QZRbYyPrD4xYZzJi/9n/jhkWRW0IWhlFfKd3zyIiggmOiZP3qTEOJuN2Fvo3QXyR7BeGuBTOo3TRTG/CtkH2QUOcTRD/HsXW7+E9wrMibSKHD1jAGHLugbZVfUwMwL0ptkAr2UmRuMs/lyL+Q79NYMIYvA+MX+rZkkD6aVku4t/1JiWb5Tdn8OuLrqHOuzzlYpCi5Ha4N8HWdWribF8Lx2LKZ39Z8Dr1Hdv/lJMobP8PLFWkmX+DEHEmRXyDGtOce4JXmDh5O9QBxnBsJM7C2D6LIOvnjNh3FJmGEeLf818g1mYLAIiaA+ajRnFEG5gOKE69pGZf9g+Dxw6OtjdDzLu8r2H1BY/pUEQkw0lfNDSTEkHWqaCCF5uSVu9DDeu3soFRcQNXAjOsm4cjIhlWjG1orHvVnu/KjwSmAYr4Rlk/nLyp+Mr2vSkSPTA7IoYQxcfkB/Un77ke0TUAZqRPUx1LmiRP9n/3iQjeBXQEhu17KeLHxAz+joOas/l75IkI2y42RGdwYKdYnKOIAwYk5yka5XN8Ew1CyekM8TXeAHiffw0AVHToyDrZ0CjvgA8JBgDdf0Ox/R/v43iRGNZx/u9yBhx13hUMOJDmRRn0Iq6NBLQUQqxPysEDJ12CEt/zfwdIEwLmzyniTP47eMwnIjlgG6IzuC4GPkZTDgBZIICKRARgOHkJvENqiKIBEUAR/zX0M4j4048FgZsWHuGFmpcQETYSywiyfhz8DUCRdYvXP4qIiDRbP4a2gO/ngAP4/oUj7XtTmipr+vDBUF7zX6trZsNBmqXzbZloCx4zmzs+DNoekLWJM9n8NTQ1jSDxiCQiLHZQw/pZoZ+3702j1hJ4B4pQxUMUJT/nZxzBOPk2ac5WWuv9wbrWTkQ29NXnSNT6wCEHniP768xpnW9iiMsJFSPJJ4PXDUdEBKXOlZMUzIeYIc70fwftBr7J2P6ZN8P/GbPfQpH1O5jYBK8/GDQeLHap50kW3dsk6S+qNk3Cc55fOHLqfmS6eCuYu/1fKhERDOQMp29WfZRfo2+EBxGqqo3FII4mvpz/3SMiOeYZfAMxxLG+KQ7GWobEraotkxuKvmEwwamxIxfDyaKF2wyLz3jvMxeNLpRjmonsbygilv38fcHzVV8OZOoxidMvB2IkBg2jMz879wHBCoqIeJFGxIhzptRKIMhAMxfIBYmYP++R1LXBYzryRIT589X6fYDxPfX19/qxcmCI3zQcEXmktlG3hccjp+4H6raqn9CISA4mS0Adplq0H2RVgMAIORMoMxCSJutwgvh66IjQvvnfA0REMR+qtEofiEheC4N6yTHoEDDLkmG7JeY0NXuVgRtFRFQJcD+oD8z4g0QkPwLiPKfqCx/B8GBYdKtZI786+MGYyPmeNOMh/i/YXbL4KtC6+ALv3W0IDkyKiFQASvEVkQgMEBTx2z1NpKT9g8AGPwlMajAggInQ/136O7BzH5g5kPYR6WhqSsxkmG8pR0SVgBFMJkqJCDdbPzOxNPnmKB5dODFYL/x7QsYP/XglmCR5mZokWL8vF61IsLhEjRH8RT9jSGz/9jcTZN2jxgBxiX4NBE4wzDfB+GBMLzUngm/Bizj9H51W8C3USkSy32P+g+AxeRwJufCcYVEVEUFQk4ntF9U19g3Ba6qFvDcuvbeaTPtWGnHXSO+qEhEx7JwE7Q/3IYby0wUBC5nhmNJ0k2f5vxeIKAXKR4nZmyJxvVe3YiLCTr/sJ1F+JZgjg9eAX1ppZpJLfi7vg+3vMH9STMTwpmKGubw5qJv6MUAlIgK1TGkSctAEdf4BhsRDnjxiErB7AllkSgbLIAIa0VMwA9aPFwAzwsTMqOkcRBBPqg+HV2ua8xq2EhGBvVqsARNL8FgVRLS0HBGBgxKu8co8JnjMB8OiD8gEZpX+zKpgmstAe+dnnzokEUnbvSVNA8XH6kNEMGOJxqwZWIYm2yVEhKPWp30TWDUTCNBaFOEUPkiYsBBkPapU+vJkZmL+Hr9NSLRgPhuOiGCZAdjlqyEiAJikoQwSVQEi6jf7W2qQ5f2Qnqj4imIoH6t4GcgjaGotxXH7wEzXMJwY1E8NLMVEhFD7dIqddYrgUxthdgoTpGoi3JRGBJoy34RQR4kvoRxkXRC/X04SDP5N/TiAIfsXaiDMuCZKt8BvoK1RQ9yhzDSlRORNRjfB+IA0TQGgiAh8gPzf8MyF3xNnFL6BiSUiIF7Z7wzruuA1IyEWy7xZakmUz1EaURr64S/946BR5UkO8RFJrjIR8ZM8E78L32PxVWDN6HgXRfw59Y54CRFJK0SUl5qkyxARWIpgnPdMejDe31cY7/mDDNtPwjUyPoBkJBGp4BL7n8pfmAJz4wOgmZUEKXiFXiFNExXyvOWJSB9sDZHxfCtrqSH+TjG/jhJrNcXWFSAMW30mslaVGwyD8IlIPlyZaCqKna8wIn4M/g8TJ4c8Ndd3RldFRMQQf/RIoQIRwQdhPRBUhwFjJiLEv+t/uJWICBzpcA6J8h2+aaJARPAxWQF1vRg+EYHfpfTY2InIRKKFymiYxALwXYB/zlfhddMcPHNevSecFt+pFARxW/UzcaH/28EHw6zZ3qbadyQiklkZfuT/zhCvTESgoSD+sPIRVUNEoku+C2R59m13L4bsS+GjwmVMdjqUM74yEZGo8wGIRgMN2iSpzerDhDZ1SogIALNLhp3H4Tz5ccsBS1yLceIz+rlBADGob0MOcEn9eDnAwCYDI6BOIxJRyoU+Ar+BCYcg8Qel5ZYSEQQhQJ+RJn98QYlmnycixG+YNq0zrwnDEg4TTyYikua+EZdnTKMpIv0zhjgftHvVXmqiDu+EGFbefA9E5JNcXYgICfDhl6TBkkFCyLpWBY/VRkQxmvp83gKGxGMM8b8Ex3tKrFUM814Y94MTOoSSb2c4eYOvuXl9+U5iWPOKgt+g8T1H8Spd3ZLHPSIiiC8I/g7pbeTAguyVMECpCrt7qZsHZXgUiEg8bppLAky5bD8iQ/3S4EzbwTB/FpKKEkPMV1qcVOurIiKE7F97pFCRiCSrswVFkWQjERHUryxJI6cqIvIciQ+BmQN+g5kjReAfqpaI+PLSYx4RQSeTL7sYlYgIY3EOw8n1KlKQP0+x9SRCKgCjnEbEojKYQ3ZMncDLgWAhyhERRdUSEWhEhY+GYW9yUYaIYCCniD9TyTSqg7F0qzcoPhyJnP5q8A16RPFMNYl+hyMijBJXKV9qBtYZPUeQuB8WklbSiHxgnGQU2adTzNdDVJVsI5J6HqKQ9HN90Cg/JU9EWHTrx8sBN/H3UENsUX1RfFs/DiinEalnBh9aeSIiUedIpTHzHD6wYPL0oYhImmR/FwxvrtY0x6RPpIDGEVHGxThxdfAaHaS54zCK+f9MnB5imG+kSDwDSaJjhjiWYrELvhNsiLP98+tJRPJ3MOU2izKTFIjmE1fBd1crERG5ZMVWEanI/oY6Ux/ry4/50jcddb4EbcRwapvnj9zhh45LMGz3qxdkD84cjY/IAB8RmLT4i9WYZiqhYJoTa4IO52iUv9ObjewKOsKlic7gK0dDRNRIjGiao5g/g7F9RPDYSEQERKDIWPcRgd9BOenKhecCGOJXwodIkG37v41WIyIyo4N+bPQakYyAIskHPQ2iyESrHNmlwQrwfigSG6Wqblgjag0QCCGj8gJEJCcbRuJ6Rbz8H+XMT4qI5LO8HIzaGlYjQvwYisQ2afqsgohAI4XktcpEbf2YRcWXpYZkWH/Tzy0Heb00QxUTEfhGGE6+AvUkAWc3gCDrVm8gKktEQRDM+5mMMpORomW1FoBaRyS/ZWjPZxHqeLt+jg4wsTHkT2ysa8uFuwMRecfB5Cfv6ZlVb6xkmgMtEAZ4hkVueI3IujloqhmRiBDfCscwThRpKY0gIhMJz0ckhiULavB/eeb9R4J+Trg3BHpAdJphJPIaizLNOXUgouF9RDCeyWg2FeVWhohSLgTHFF9Vnohg/Ro1xJ+8MWJ5OcKpBvB+1dgoI+zA7K1AkLU4b2JB3GM6BWYsbKUGf8qbLRVFzVFsfVWFyGZdbDhlE1OCqW34hVGB8G3MX2Eo8bH87838DM8e+WwwusLbNuIZNThVS0TWv4YlIumr4dshEjB4bDgikvZPg18tZ3Wa+QZFYJFc6t+qo4k79X2cIKKHYb7TKzff5qMiIuVXuUlpocFjoyciFpULmbfKa7Q2gHBX9X70qDlY/Jh8Rj4jce4ot71DMNpRRc3BDNjSooey89SH4kAHL1k0SpD9WzkLw6kyUXOViMg6wXecVkNEAIp5BxAlEDE1xF1ykKSZstqsDtoEa3A4rJsbCgYrmDibkZFRpDgQQs2IIWqslIhg9kjfVGyihoWS4NSW2gexKxIRgOHUMvX+5Td9Y7kAECB8WGAMEYvwfxOlLlMDg3DBrBk8V+Vis/4k/b0klZ+kjBSsIPOjqUW+LmoqDfYoBCuIB4K+YYqdPBEVv7v2V3kD63Z4NoKs/HIGeV2diUiFKlt3yzEItN0mOz82+fAX5MI3Lq83xB3B41B/pVnzLYbxk6KE0Qw7XWCmAq0RAmaCxwDBAIZKRATvj2K+S/Uj64L8xR4gUtELyYdJ1Yn53/NEJMm+JPdjeSKS9ehRbegMgcmt+CqF4CJl6HtB/x8AtF+GxC0eORaISOZMw8mXVccV6xmBBI7iNCnEeUENAhCiyf8D6l1wNTHF4h9eB95Mo/yHsOhPJq6UK80Tp0GBsNYkX1gZBBa07gxGCUHYsVyHAI0IM0Jkfwz8WAw5d6sPTYa43guDLTjliu9ajOEWtPrh2/I5kF2UEmU4IpJRQYjf4GlmJSYy0ADUdfZ2WHS6v2d+A6ef8j90Qbs+wgILS0dDRIo0oOMXz0zGQkSwFwvF9mPqPVh/hSwCJrGPU9qyCm330uSfE0xDTwz7YtV2MsrraujsqHnhZ4FcQbMoOFDb92ZIXKrMOMVRcxgvPMLEybWSNLC4KRr1FsTFl+2nFoomN8k1IVEVieNjOCKCkHhVL5gpVkdEzc3WoRTbz8nZmgwl549Uu1UCrKWQkYUyxU97flAFxyxFYqcMcTZEAmPxZYwTJzFs/1ENENCufAP4FuC7gWsgsIYifrfKKKHeLW22vg5+ANkOFfw4PtSyCmcDRER5g8ldcv0dLJLF4tvy3Rj8TuU3yMiQXtqcOJ7h5CA4vSm2/g6hyf79VIZ5GAOcrWZgnZ8XEfaYit4s0/8hy4VqExeh0kFcERFMcK21wXbGzfZHKLI3qbBwvhEir6Afwy4ADPvfvQNjwk1Qhj9Q1p+IYMC2P25KjQPSJcFSCut0yBgj6wP5+pD4C5zHSFIRERIvMWydDBMqKjOvpKUZiiK+Q64xRPwbfoox+NYZtreodVj2Nli/SaIOEMsp0B+IYf0xX48KRCSPEee33hg8FLS+yO0+EH9WjRP2P4uu8YlIkmexpUser0BEhiGOhnWW8ntH4iGC7G/AOA2JWOU4bIiz/TYBqCwd/BliOF/Mh4cb9sdllKoaj5f650rQaMd3GLZzakV7t8yOcJDMNuDciI1EVg1sKdfbZycfbgwvH9R1OD5D5qNzdlBkPRzDma2w8t8k2W2xmBqAKyG4H1Ew+zYwKTNgwVzW9eLtX5H+C8QfgcWzypGbgvrkwAxQfNdimDhzr/fhlRARZFZQK7IXw6pljYiW7WeSzPNwzMTpIiIC3wHFyfu8FcwQzli0chpmxtSATMeSFEA9/4+JZZbfdTLAAdsbdHu/yqwAK7KXgAZQkYigLnKVtWE/rfv1GM58Rq1ghlX86RIiMnH6UfU8mSIfEUXi90COat1EEpzXgwTxF2EBponTr4Bp6CB2kRvDi/NramC2TLG4UvUbeB/pHEUWLDbOwbkH0axckyLXJuDkH2DlNsWp66LRs4u0ZOjEDNuvqChL+0WGBAzG4PCVvgtCime/ABNn7lIROukyRJQ52V9lHyOZqogIoPw2Sa+/ZfL9fCTATFG2KUmXbAPBEAz6avsFBusvVB/+syLLNAzw7kHsYtfEi+Qqc4bTv1ffXhL2n7kJzEIMOxt8x77vTxwOyp7Pn4dV/dB+6t3Ad+SvgofMBlLLzfsVKLbOYSQ5BN+xnCDJdyD+FSNdOxl2dsLAGywD1gwxw34RzPYMpQeCxwAE8R+pbzTrYux8ST/OcPIib5+znXh68SaSDFt/hOeFOkLdZVYV0jlEjY6fwbovOYmDbCZ0yU5/sziVWcHr9zhdQkSMZO7w+otGRP42EDKLjEZEEJDBVwIZybZTk7sdkEUA+jc1HJlZgRiJYyl2tvljEmgaMagv4j+kyJGL3lXGmUVFi8IJspaq8QGc+GqMM3FmF2R6MUnnvf55w20DYRiJNoYhcwFMbLMvMsz/ygj/s0k613uLiF/RTZwqswKMudBWWR48BmAkc70aL9NFRASAvZEYcXJw7xmyL4tnKOaPx2iXbJPgglZG0udBXzZxFvryLapP2S952tCasr5lcGwzxH9Jkfg3w/azEOHjq1UyFxuydzFs/w7ylgWv88L60rBiXs1YYIZkr4XQYootWGxZMa8ZAExtplyJzXv02Ss1IBuzuIQi8ag3K1kANu1o1JoBbAoPBZmvR8qppbIx8BWQ46pk4Eb8fXAMJKb5iGDmrvIvwbXinOARmEmBA15ei/gZ5WzrkkxhFTF2/iE/fjnQJh+myFoB+xbp54OT3CTiMmgL0zOblKJ9b9BaTcwvh7rpZr8ZxDrcfx599gSQee9UnX8R/F0+D7KWMCxuZnLmyK9Rg+qp+5EmK0Wx8yRsJQAZsoPXSZ+dyqV3J8zC4VqK7IehL+Vn+ZKI+E+8Op1bzlyLEOTUs3oJsrdDGhxGMjCLvI5GFxa1uw/Ih1V4pyXH3uO3gR/lVQ0gTFpphWIbGiZhqA6Y6XrlLStehAoTEthfKfFL0DgptrfDynn4XYaYI4g4EhCEs3KGZ7qD2TD0eRk1J9sBwvTFLcQQ3fqC4uFx3D6qzUUfNewXYHBk2MkxJG6Ab1PtRVQMisRcJrMBpAaV9pqERbpXQw5K/VxpEYhai+G5KU5AkEOxiViae61LoR+AKTp4TB7H1snQh2VqMW3vLjDpq+9b/B5MntAPfNMSxsnZkPVe9kdkXej3JVjfBPfzdsotMamamP9UvaNC9BoArjexdaE8Rsppm+CTtiyKxXUUJ3dB/yZIvESxtaLIgoP4MQxbVzEEWq59M7Sl/J3yOQTxRyH4hxoWnznz9OA4sZdKY2ZdQZGzjWHQ5pKbQDPDzfyn+XsbiY/LMQHzy8ttAwGJALwUbXfDGKMmO86tFCWWoOmlofOQE06dL8eZEt+SyrAAbSU6wSqkHydGxzwq37vzuIlBW5Ya2W0MW5eQ5kK/Au1HboiJHbmmD/ozxfb9khtGsGLJNPF63D8MspB8c7gPAQYt1JT4GEL8o7T5gqL1OLWCTL/graozB81Q7fsitLBFe7GTEmADR00Lj0Eo8TFYC6Ufn0wATQ9SGMFaiODvjPF3wuAT/C0IMK+gZv5RhDo+OvZt0t29IL8etBMsIi0XvNAwxKUZ9grP3Ffkj6oHwMkPZu1g9nfQuCErg25eBbAofyfkf8PNHR8eTZaEckDTF7awpsTHINhDt9nrgDY3jI6jwRQOZnWoo37OeAFIAuPke4Lh3QAaSb0WgmWCvzUa4O+gRsfR8E4QuqBkcAeA749EF3xAXycDoeyG0TFMqrP2vcGPBmOEcmWU9odqIL9B+HaaFh5TTbRnrYA+Lce1Zv7R4cpTnKLGP1Ai9OMhQoTwF18iLm3t0qYeTc3RzwkRIkSIECHqCljDNHNm+5sI4mcwbN+WJyHpeJ84LSBEiBAhQuwhIEZiPkS0gd9EOWadZyB7uH5eiBAhQoQI0TBA2n1Y1Eej1ndqWZQdIkSIseP/A3XfZKzX3IsNAAAAAElFTkSuQmCC" alt="Observatorio Nacional de Tecnologías de la Información y las Comunicaciones">
+    <img class="logo min" src="https://ontic.mintic.gov.co/857/channels-746_logo_mintic_light.svg" alt="Logo del Ministerio de Tecnologías de la Información y las Comunicaciones" onerror="this.remove()">
+    <div class="minis"><span>Ministerio de Tecnologías de la Información y las Comunicaciones</span></div>
+  </div>
+  <nav class="nav">
+    <button class="bt s" id="irInicio">Inicio</button>
+    <button class="bt s" id="irGeo">Geoportal</button>
+    <button class="bt l" id="pant">Pantalla completa</button>
+  </nav>
+</header>
+
+<main class="esc" id="esc">
+  <div>
+    <div class="barra" aria-hidden="true"><i id="barra"></i></div>
+
+    <section class="vista on panel" id="vInicio">
+      <div class="inicio">
+        <div>
+          <h1>¿Quién conoce el Observatorio?</h1>
+          <p class="lead">Preguntas sobre la conectividad y la transformación digital de Colombia. Todas se responden navegando el portal ontic.mintic.gov.co.</p>
+          <ol class="pasos">
+            <li><i>1</i>Lea la pregunta y elija una de las cuatro opciones antes de que termine el tiempo</li>
+            <li><i>2</i>Al conocer la respuesta, abra el tablero, mapa o documento real del Observatorio</li>
+          </ol>
+          <div class="rondas" role="group" aria-label="Duración de la ronda">
+            <button class="bt l on" data-r="5">5 preguntas</button>
+            <button class="bt l" data-r="10">10 preguntas</button>
+            <button class="bt l" data-r="15">15 preguntas</button>
+          </div>
+          <p class="fte" id="rondaTx"></p>
+          <div class="acc"><button class="bt v" id="empezar">Empezar el concurso</button></div>
+          <p class="fte" style="margin-top:14px">Teclas para quien presenta: 1 a 4 o A a D eligen, Enter avanza, R abre el recurso.</p>
+        </div>
+        <div>
+          <h3>O juegue por tipo de recurso</h3>
+          <div class="cifra-ini" id="grupos" aria-label="Grupos de preguntas por tipo de recurso"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vista panel" id="vPreg" aria-live="polite">
+      <div class="meta">
+        <span class="etq a" id="num"></span>
+        <span class="etq" id="tipo"></span>
+        <div class="reloj" id="reloj" role="timer" aria-label="Tiempo restante">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#dfe0fc" stroke-width="9"/><circle id="aro" cx="50" cy="50" r="44" fill="none" stroke="#5ccbf2" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg>
+          <b id="seg">30</b>
+        </div>
+      </div>
+      <p class="preg" id="preg"></p>
+      <p class="dondeb" id="donde"></p>
+      <div class="opts" id="opts"></div>
+      <div class="comod">
+        <button class="bt l" id="c50">Cincuenta y cincuenta (quedan 3)</button>
+      </div>
+      <div class="res" id="res">
+        <h3 id="resT"></h3>
+        <p id="resD"></p>
+        <p class="fte" id="resF"></p>
+        <div class="acc">
+          <button class="bt v" id="abrir">Explorar el recurso</button>
+          <button class="bt" id="sig">Siguiente pregunta</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="vista panel" id="vFin">
+      <h1 id="finT">Fin del concurso</h1>
+      <p class="lead" id="finD"></p>
+      <div class="acc"><button class="bt v" id="otra">Jugar otra vez</button><button class="bt s" id="finGeo">Explorar el Geoportal</button></div>
+    </section>
+
+    <section class="vista panel" id="vGeo">
+      <h2>Geoportal del Observatorio</h2>
+      <p class="lead">Cuatro mapas de ArcGIS: dos de conectividad y dos de transformación digital. Elija uno para verlo aquí mismo.</p>
+      <div class="geo">
+        <div class="lista" id="geoLista"></div>
+        <div class="vivo">
+          <p class="aviso" id="avisoGeo">Esta vista previa no permite incrustar sitios externos. Abra este archivo en el navegador del computador para ver el mapa aquí.</p>
+          <iframe id="ifrGeo" title="Tablero del Geoportal" allowfullscreen></iframe>
+          <div class="pie"><b id="geoT"></b><a id="geoA" href="#" target="_blank" rel="noopener">Abrir en pestaña nueva</a></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <aside class="lado">
+    <div class="lado-in">
+      <div class="panel marc"><span>Aciertos</span><b id="pts">0 de 0</b><span class="fte" id="comTx"></span></div>
+      <div class="panel lista-p"><ol class="esca" id="esca"></ol></div>
+    </div>
+  </aside>
+</main>
+
+<div class="velo" id="velo" role="dialog" aria-modal="true" aria-labelledby="vT">
+  <div class="vent">
+    <div class="vcab">
+      <h3 id="vT"></h3>
+      <a class="bt s" id="vAbrir" href="#" target="_blank" rel="noopener">Abrir en pestaña nueva</a>
+      <button class="bt" id="cerrar">Cerrar</button>
+    </div>
+    <div class="vcuerpo">
+      <div class="marco" id="pRec">
+        <p class="aviso" id="aviso">Esta vista previa no permite incrustar sitios externos. Abra este archivo directamente en el navegador del computador de la feria y el recurso se mostrará aquí; mientras tanto use «Abrir en pestaña nueva».</p>
+        <iframe id="ifr" title="Recurso del Observatorio" allowfullscreen></iframe>
+        <div class="gal" id="gal" hidden></div>
+      </div>
+      <div id="pRuta" class="ruta" hidden>
+        <div class="nav-sim" aria-hidden="true">
+          <div class="url"><i></i><span id="sUrl"></span></div>
+          <div class="menu" id="sMenu"></div>
+          <div class="zona"><div class="mig" id="sMig"></div><div class="tarj" id="sTarj"></div></div>
+        </div>
+        <div>
+          <ol class="lpasos" id="lpasos"></ol>
+          <div class="acc" style="margin-top:14px"><button class="bt s" id="pAnt">Paso anterior</button><button class="bt v" id="pSig">Paso siguiente</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const HOME='https://ontic.mintic.gov.co/portal/';
+const B=HOME+'Secciones/';
+const F='https://ontic.mintic.gov.co/857/';
+const DASH='https://arcgis.mintic.gov.co/portalmintic/apps/dashboards/';
+const EXP='https://arcgis.mintic.gov.co/portalmintic/apps/experiencebuilder/experience/?id=';
+const MENU=['Inicio','El Observatorio','Estadísticas / Indicadores','Oferta Institucional','Catálogo de Datos','Geoportal','Publicaciones','Temas Macro','Novedades'];
+const CAT=['Conectividad e inclusión digital','Transformación digital productiva','Comunicaciones','Uso de servicios digitales y tráfico web','Comercio electrónico','Inteligencia Artificial (IA)','Habilidades digitales e investigación','Gobierno digital','Educación digital','Salud digital','Gobernanza de datos y ciberseguridad'];
+const TM=['Índice de Desarrollo de las TIC','Índice de Brecha Digital','Índice de Gobierno Digital'];
+const INICIO_T=['Principales indicadores','Geoportal','Novedades','Publicaciones'];
+
+// Tableros del Geoportal (configuración pública de las experiencias de ArcGIS)
+const GEO_CON=[
+ ['Centros Digitales','2b4ea071db554ec687e5c22008193085'],['Escuelas Potencia','df38ebd265e946fab6e0914bbac1ea44'],['Convenio Entes Territoriales','0edde411f23e450e8cbcc7c22b6d9e65'],
+ ['Conectividad para cambiar vidas','e29da4acc3f34ad586821fe8dd8e29a6'],['Juntas de Internet','ed5af962ed7742d1a46d22bc2efcaf84'],['Zonas comunitarias para la paz','3a6361e463cd4d27bbab46489e7f553b'],
+ ['Plan Nacional de Fibra Óptica','5f1b9c8a6a5542959f7d33f0f549a4f4'],['Proyecto Nacional de Alta Velocidad','8a45baa97e584858bfe995bb1954734c'],['Televisión Digital Terrestre','b04096cc798d4c8699a334e4eaf1a7b8'],
+ ['Radio AM y FM','f9fe8642c2f745cc8393c52cb4f82c91'],['Microondas','1e4b836b42e24957a4ac25f536e63912']].map(([t,id])=>({t,u:DASH+id}));
+const GEO_TD=[{t:'AvanzaTEC',u:EXP+'e6ef2cf6417c43ba9a0f995e1f4377f9&page=AvanzaTEC'},{t:'TalentoTech',u:EXP+'e6ef2cf6417c43ba9a0f995e1f4377f9&page=TalentoTECH'}];
+const CD=GEO_CON[0].u;
+
+// Carátulas
+const BOL=[
+ {t:'Boletín trimestral Sector TIC',p:'Segundo trimestre de 2026',f:'Publicado el 9 de octubre de 2026',img:F+'articles-441254_foto_marquesina.jpg',pdf:F+'articles-441254_boletin.pdf',lst:F+'w3-propertyvalue-965289.html'},
+ {t:'Boletín trimestral Sector Postal',p:'Segundo trimestre de 2026',f:'Publicado el 11 de septiembre de 2026',img:F+'articles-440640_foto_marquesina.jpg',pdf:F+'articles-440640_boletin.pdf',lst:F+'w3-propertyvalue-965290.html'},
+ {t:'Boletín trimestral Sector Televisión por Suscripción y Comunitaria',p:'Segundo trimestre de 2026',f:'Publicado el 18 de septiembre de 2026',img:F+'articles-441091_foto_marquesina.jpg',pdf:F+'articles-441091_boletin.pdf',lst:F+'w3-propertyvalue-965291.html'}];
+const ENF=[
+ {t:'Tenencia y uso de las TIC en Colombia con enfoque diferencial étnico y campesino (2023-2024)',p:'Estudios sectoriales e informes',f:'Publicado el 20 de enero de 2026',img:F+'articles-425956_foto_marquesina.png',pdf:F+'articles-425956_recurso_1.pdf'},
+ {t:'Análisis poblacional de acceso y uso de TIC con enfoque diferencial 2023',p:'Estudios sectoriales e informes',f:'Publicado el 31 de julio de 2024',img:F+'articles-399563_foto_marquesina.jpg',pdf:F+'articles-399563_recurso_1.pdf'},
+ {t:'Comparativo de tenencia y uso de TIC en poblaciones diferenciales 2020-2021',p:'Estudios sectoriales e informes',f:'Publicado el 1 de agosto de 2023',img:F+'articles-405237_foto_marquesina.jpg',pdf:F+'articles-405237_recurso_1.pdf'}];
+
+// Conceptos clave
+const CONC={
+ geoportal:['Geoportal','Sección del Observatorio con mapas y tableros de ArcGIS. Reúne los programas de conectividad, como Centros Digitales y Escuelas Potencia, y los de transformación digital, como AvanzaTEC y TalentoTech.'],
+ centros:['Centros Digitales','Puntos de acceso gratuito a Internet instalados en sedes educativas rurales para estudiantes, docentes y comunidades vecinas. El programa instaló 14.057 puntos; el tablero los ubica en el mapa y los filtra por departamento, municipio, beneficiario y tipo de conexión.'],
+ ibd:['Índice de Brecha Digital','Mide las diferencias entre regiones en cómo las personas adoptan, usan y aprovechan las tecnologías de la información y las comunicaciones. Va de 0 (poca o ninguna brecha) a 1 (mayores rezagos), no es un porcentaje y se calcula por departamento con 26 indicadores en cuatro dimensiones: motivación, acceso material, habilidades digitales y aprovechamiento.'],
+ idi:['Índice de Desarrollo de las TIC','Índice sintético de la Unión Internacional de Telecomunicaciones que mide la conectividad universal y significativa de cada país, es decir, si las personas pueden tener una experiencia en línea segura, productiva y asequible. Sus indicadores se normalizan de 0 a 100.'],
+ igd:['Índice de Gobierno Digital','Evalúa el desempeño de las entidades públicas nacionales y territoriales en la implementación de la Política de Gobierno Digital. Se calcula con el Formulario Único de Reporte de Avances de la Gestión.'],
+ enfoque:['Enfoque diferencial','Forma de analizar los datos separando los resultados por pertenencia étnica (indígena, afrodescendiente) y por autorreconocimiento campesino, para hacer visibles las brechas que el promedio nacional oculta. El Observatorio lo aplica cada año con la Encuesta Nacional de Calidad de Vida.'],
+ campesino:['Hogar campesino','Hogar en el que al menos uno de sus miembros se identifica subjetivamente como campesino o campesina. Es la definición que usan los indicadores de conectividad campesina.'],
+ boletin:['Boletines trimestrales','Publicaciones periódicas con las cifras de cada trimestre para tres sectores: tecnologías de la información y las comunicaciones, postal, y televisión por suscripción y comunitaria. Las cifras del último trimestre son preliminares y pueden ajustarse.'],
+ accesos:['Accesos a Internet','Conexiones activas reportadas por los proveedores al Ministerio. Los accesos móviles se reportan por suscripción y por demanda; los fijos, por tecnología (fibra óptica, cable y otras).'],
+ shiny:['Gráficas interactivas','Visualizaciones de los indicadores, hechas en Shiny, que permiten filtrar por departamento, área, año o grupo de población. Cada indicador tiene además su ficha técnica y el enlace a los datos.']};
+
+// Constructor de rutas: [menú resaltado, dirección, miga de pan, tarjetas visibles, tarjeta señalada, explicación]
+const R=a=>a.map(([m,u,mig,t,on,d])=>({m,u,mig,t,on,d}));
+const P_INI=(on,d)=>['Inicio',HOME,'Inicio',INICIO_T,on||'',d||'Entre a ontic.mintic.gov.co/portal'];
+const rInd=(cat,ind,url)=>R([P_INI(),
+ ['Estadísticas / Indicadores',B+'Estadisticas-Indicadores/','Inicio / Estadísticas / Indicadores',['Indicadores','Operaciones Estadísticas'],'Indicadores','En el menú principal pase por «Estadísticas / Indicadores» y elija «Indicadores»'],
+ ['Estadísticas / Indicadores',B+'Estadisticas-Indicadores/Indicadores/','Inicio / Estadísticas / Indicadores / Indicadores',CAT,cat,'En el listado de temáticas haga clic en «'+cat+'»'],
+ ['Estadísticas / Indicadores',url,'… / '+cat,[ind,'Ficha técnica','Ir a datos'],ind,'Abra el indicador «'+ind+'»'],
+ ['Estadísticas / Indicadores',url,'… / '+ind,['Gráfica interactiva','Ficha técnica','Ir a datos'],'Gráfica interactiva','La gráfica interactiva aparece en la misma página: filtre por departamento, área o año']]);
+const rTM=(tema,url,rec)=>R([P_INI(),
+ ['Temas Macro',B+'Temas-Macro/','Inicio / Temas Macro',TM,tema,'En el menú principal haga clic en «Temas Macro» y elija «'+tema+'»'],
+ ['Temas Macro',url,'Inicio / Temas Macro / '+tema,['Imagen del tablero','Boletín y documentos','Ficha técnica'],'Imagen del tablero','Baje hasta la imagen del tablero y haga clic sobre ella'],
+ ['Temas Macro',rec,'Power BI',['Filtros','Mapa y gráficos','Páginas del informe'],'Mapa y gráficos','Se abre el tablero de Power BI; use las pestañas inferiores y los filtros']]);
+const rGeo=(lanz,prog,rec)=>R([P_INI('Geoportal','Entre a ontic.mintic.gov.co/portal; la franja «Geoportal» del inicio también lleva a los mapas'),
+ ['Geoportal',B+'Geoportal/','Inicio / Geoportal',['Conectividad','Transformación Digital'],lanz,'En el menú principal haga clic en «Geoportal» y elija el lanzador «'+lanz+'»'],
+ ['Geoportal',B+'Geoportal/'+(lanz==='Conectividad'?'Conectividad/':'Transformacion-Digital/'),'Inicio / Geoportal / '+lanz,['Experiencia de ArcGIS'],'Experiencia de ArcGIS','Haga clic en el enlace de la experiencia geográfica'],
+ ['Geoportal',rec,'ArcGIS',lanz==='Conectividad'?GEO_CON.slice(0,6).map(g=>g.t):['SenaTic','AvanzaTEC','TalentoTech','SocialTech'],prog,(prog==='Centros Digitales'?'La experiencia abre directamente en «Centros Digitales»':'En la experiencia elija «'+prog+'»')+'; filtre por departamento y municipio']]);
+const rBol=sector=>R([P_INI('Novedades','Entre a ontic.mintic.gov.co/portal'),
+ ['Inicio',HOME,'Inicio / Novedades',['Índice de Brecha Digital','Índice de Gobierno Digital','Boletín Trimestral Sector TIC','Boletín Trimestral Sector Postal'],sector==='Televisión'?'':'Boletín Trimestral Sector '+sector,'En el inicio baje a la franja «Novedades»: ahí están los boletines de los sectores TIC y postal'],
+ ['Estadísticas / Indicadores',B+'Estadisticas-Indicadores/Operaciones-Estadisticas/','Inicio / Estadísticas / Indicadores / Operaciones Estadísticas',['Información Estadística del Sector TIC','Información Estadística del Sector Postal','Información Estadística del Sector TV'],'Información Estadística del Sector '+(sector==='Televisión'?'TV':sector),'Para cualquiera de los tres sectores: menú «Estadísticas / Indicadores», «Operaciones Estadísticas» y el sector'],
+ ['Novedades',BOL[sector==='TIC'?0:sector==='Postal'?1:2].lst,'Listado de boletines',['Año','Trimestre','Boletín más reciente'],'Boletín más reciente','Se abre el listado con la carátula de cada boletín; filtre por año y trimestre y abra el documento']]);
+const rEnf=R([P_INI('Publicaciones'),
+ ['Publicaciones',B+'Publicaciones/','Inicio / Publicaciones',['Estudios Sectoriales/Informes','Evaluaciones','Infografías / Metas de Gobierno','Otros Documentos del Sector'],'Estudios Sectoriales/Informes','En el menú principal haga clic en «Publicaciones» y filtre por «Estudios Sectoriales/Informes»'],
+ ['Publicaciones',B+'Publicaciones/','… / Estudios Sectoriales/Informes',['Enfoque diferencial étnico y campesino 2023-2024','Enfoque diferencial 2023','Poblaciones diferenciales 2020-2021'],'Enfoque diferencial étnico y campesino 2023-2024','Busque los estudios de enfoque diferencial: uno por año, con carátula'],
+ ['Publicaciones',ENF[0].pdf,'Documento',['Carátula','Documento completo'],'Documento completo','Haga clic en la carátula o en el enlace para abrir el estudio']]);
+
+// Banco de preguntas. r: c = ronda corta, m = ronda media (todas entran en la completa)
+const P=[
+{r:'cm',tipo:'ArcGIS',q:'¿Cuántos puntos de acceso gratuito a Internet instaló el programa Centros Digitales en zonas rurales del país?',
+ donde:'Pista de navegación: menú «Geoportal», lanzador «Conectividad»; el tablero abre en Centros Digitales.',
+ o:['5.888','9.320','14.057','20.500'],c:2,
+ d:'Centros Digitales instaló 14.057 puntos de Internet gratuito para colegios y comunidades vecinas en zonas rurales. Es el tablero que abre por defecto en el Geoportal de Conectividad, con corte a octubre de 2026.',
+ f:'Fuente: Tablero de Centros Digitales del Geoportal del Observatorio.',k:'centros',
+ rec:CD,pag:B+'Geoportal/Conectividad/',t:'Centros Digitales',ruta:rGeo('Conectividad','Centros Digitales',CD)},
+{r:'m',tipo:'ArcGIS',q:'En el tablero de Centros Digitales, ¿qué tipos de conexión muestra el gráfico de anillo?',
+ donde:'Pista de navegación: tablero de Centros Digitales, gráfico «Tipo de conexión».',
+ o:['Satelital, fibra óptica y microondas','Solo fibra óptica','Redes 4G y 5G','Cable coaxial y línea telefónica'],c:0,
+ d:'Los centros se conectan por satélite, fibra óptica o microondas. El selector «Tipo de conexión» filtra el mapa, el gráfico y el indicador al mismo tiempo.',
+ f:'Fuente: Tablero de Centros Digitales del Geoportal del Observatorio.',k:'geoportal',
+ rec:CD,pag:B+'Geoportal/Conectividad/',t:'Centros Digitales',ruta:rGeo('Conectividad','Centros Digitales',CD)},
+{r:'cm',tipo:'ArcGIS',q:'En el Geoportal, ¿cuántos beneficiarios reporta AvanzaTEC, el programa de formación gratuita en habilidades digitales?',
+ donde:'Pista de navegación: franja «Geoportal» del inicio o lanzador «Transformación Digital».',
+ o:['41.500','102.066','250.300','782'],c:1,
+ d:'AvanzaTEC reporta 102.066 beneficiarios. La experiencia geográfica muestra en el mapa dónde están las personas formadas.',
+ f:'Fuente: Geoportal del Observatorio, tarjeta Transformación Digital.',k:'geoportal',
+ rec:GEO_TD[0].u,pag:B+'Geoportal/Transformacion-Digital/',t:'AvanzaTEC',ruta:rGeo('Transformación Digital','AvanzaTEC',GEO_TD[0].u)},
+{r:'cm',tipo:'ArcGIS',q:'Según el Geoportal, ¿en cuántas sedes educativas lleva wifi el programa Escuelas Potencia?',
+ donde:'Pista de navegación: franja «Geoportal» del inicio o lanzador «Conectividad».',
+ o:['414','782','1.020','2.500'],c:0,
+ d:'Son 414 sedes educativas con wifi. En el tablero puede ubicar cada sede y filtrarlas por departamento.',
+ f:'Fuente: Geoportal del Observatorio, tarjeta Conectividad.',k:'geoportal',
+ rec:GEO_CON[1].u,pag:B+'Geoportal/Conectividad/',t:'Escuelas Potencia',ruta:rGeo('Conectividad','Escuelas Potencia',GEO_CON[1].u)},
+{r:'cm',tipo:'Shiny',q:'Según el Observatorio, ¿qué porcentaje de los hogares colombianos tenía conexión a Internet en 2025?',
+ donde:'Pista de navegación: está entre los principales indicadores de la página de inicio.',
+ o:['65,6%','73,9%','82,3%','60,3%'],c:1,
+ d:'El 73,9% de los hogares tenía conexión a Internet en 2025, 8,3 puntos porcentuales más que en 2024. La gráfica muestra el dato por departamento y por tipo de conexión, fija o móvil.',
+ f:'Fuente: Encuesta Nacional de Calidad de Vida, Departamento Administrativo Nacional de Estadística, 2025.',k:'shiny',
+ rec:'https://ontic2025.shinyapps.io/HogaresInternetECV1/',pag:B+'Indicadores/Conectividad-e-inclusion-digital/383058:Hogares-con-conexion-a-internet',ind:'Hogares con conexión a internet',tema:'Conectividad e inclusión digital'},
+{r:'cm',tipo:'Power BI',q:'¿Qué mide el Índice de Brecha Digital?',
+ donde:'Pista de navegación: menú «Temas Macro», documento «El abecé del Índice de Brecha Digital».',
+ o:['La velocidad promedio de Internet fijo en cada departamento','Las diferencias entre regiones en cómo las personas adoptan, usan y aprovechan las tecnologías','El número de antenas instaladas por municipio','El gasto de los hogares en telefonía e Internet'],c:1,
+ d:'El índice mide las diferencias entre regiones en la adopción, el uso y el aprovechamiento de las tecnologías. Sirve para orientar la política y los recursos hacia los departamentos con más rezago.',
+ f:'Fuente: El abecé del Índice de Brecha Digital, Observatorio.',k:'ibd',
+ rec:'https://app.powerbi.com/view?r=eyJrIjoiODE2MmJkMGUtZDQyNy00M2Q4LTlmYjAtOTU5OTY1OTg1ZjNkIiwidCI6IjFhMDY3M2M2LTI0ZTEtNDc2ZC1iYjRkLWJhNmE5MWEzYzU4OCIsImMiOjR9',pag:B+'Temas-Macro/Indice-de-Brecha-Digital/384050:Indice-de-Brecha-Digital',tm:'Índice de Brecha Digital'},
+{r:'m',tipo:'Power BI',q:'En el Índice de Brecha Digital, ¿qué significa un valor cercano a 0?',
+ donde:'Pista de navegación: menú «Temas Macro».',
+ o:['Que el departamento tiene más brecha digital','Que no hay datos para el departamento','Que hay poca o ninguna brecha digital','Que la brecha creció frente al año anterior'],c:2,
+ d:'Cerca de 0 hay poca o ninguna brecha, y cerca de 1 los mayores rezagos. No es un porcentaje: sirve para comparar departamentos y seguir su avance en el tiempo.',
+ f:'Fuente: El abecé del Índice de Brecha Digital, Observatorio.',k:'ibd',
+ rec:'https://app.powerbi.com/view?r=eyJrIjoiODE2MmJkMGUtZDQyNy00M2Q4LTlmYjAtOTU5OTY1OTg1ZjNkIiwidCI6IjFhMDY3M2M2LTI0ZTEtNDc2ZC1iYjRkLWJhNmE5MWEzYzU4OCIsImMiOjR9',pag:B+'Temas-Macro/Indice-de-Brecha-Digital/384050:Indice-de-Brecha-Digital',tm:'Índice de Brecha Digital'},
+{r:'',tipo:'Shiny',q:'¿Qué porcentaje de las personas de 5 años o más usaba Internet en Colombia en 2025?',
+ donde:'Pista de navegación: está entre los principales indicadores de la página de inicio.',
+ o:['73,9%','82,3%','91,0%','67,5%'],c:1,
+ d:'El 82,3% de las personas de 5 años o más usaba Internet en 2025, 3,0 puntos porcentuales más que en 2024. La gráfica lo desagrega por departamento y por área.',
+ f:'Fuente: Encuesta Nacional de Calidad de Vida, Departamento Administrativo Nacional de Estadística, 2025.',k:'shiny',
+ rec:'https://ontic2025.shinyapps.io/UsoPersonas5aniosOmas1/',pag:B+'Indicadores/Conectividad-e-inclusion-digital/383121:Personas-de-5-anos-o-mas-que-usan-Internet',ind:'Personas de 5 años o más que usan Internet',tema:'Conectividad e inclusión digital'},
+{r:'cm',tipo:'Documentos',q:'El Observatorio publica tres boletines trimestrales. ¿De qué sectores son?',
+ donde:'Pista de navegación: franja «Novedades» del inicio, o «Estadísticas / Indicadores», «Operaciones Estadísticas».',
+ o:['Radio, prensa y televisión abierta','Tecnologías de la información y las comunicaciones, postal, y televisión por suscripción y comunitaria','Telefonía, comercio electrónico y ciberseguridad','Espectro, satélites y fibra óptica'],c:1,
+ d:'Los tres boletines son el del sector de tecnologías de la información y las comunicaciones, el postal y el de televisión por suscripción y comunitaria. Los tres más recientes tienen cifras del segundo trimestre de 2026; al explorar el recurso verá sus carátulas.',
+ f:'Fuente: Listados de boletines del Observatorio.',k:'boletin',
+ gal:BOL,rec:BOL[0].lst,pag:BOL[0].lst,t:'Boletines trimestrales, segundo trimestre de 2026',ruta:rBol('TIC')},
+{r:'m',tipo:'Shiny',q:'¿Cuántos accesos fijos a Internet registraba Colombia en el segundo trimestre de 2026?',
+ donde:'Pista de navegación: indicadores de conectividad, reportados por los operadores al Ministerio.',
+ o:['4,9 millones','10,78 millones','15,2 millones','49,6 millones'],c:1,
+ d:'Se registraron 10,78 millones de accesos fijos, 1,07 millones más que un año antes; 6,6 millones son de fibra óptica. Es información preliminar.',
+ f:'Fuente: Reporte de los proveedores al Ministerio y Boletín trimestral Sector TIC, segundo trimestre de 2026.',k:'accesos',
+ rec:'https://appalenciaa.shinyapps.io/AccesosInternetFijo/',pag:B+'Indicadores/Conectividad-e-inclusion-digital/383124:Accesos-fijos-a-Internet',ind:'Accesos fijos a Internet',tema:'Conectividad e inclusión digital'},
+{r:'cm',tipo:'Documentos',q:'Según el boletín del sector de tecnologías de la información y las comunicaciones del segundo trimestre de 2026, ¿cuántos accesos móviles 5G había?',
+ donde:'Pista de navegación: franja «Novedades» del inicio, Boletín Trimestral Sector TIC.',
+ o:['2,1 millones','10,7 millones','26,6 millones','49,6 millones'],c:1,
+ d:'Había 10,7 millones de accesos 5G, con un crecimiento trimestral de 8,0%. Aun así, solo el 15,06% de los municipios tiene cobertura 5G.',
+ f:'Fuente: Boletín trimestral Sector TIC, segundo trimestre de 2026, información preliminar.',k:'boletin',
+ gal:[BOL[0]],rec:BOL[0].pdf,pag:BOL[0].lst,t:'Boletín trimestral Sector TIC',ruta:rBol('TIC')},
+{r:'',tipo:'Shiny',q:'¿En cuántas temáticas organiza el Observatorio sus indicadores?',
+ donde:'Pista de navegación: menú «Estadísticas / Indicadores», opción «Indicadores»; cuente las temáticas.',
+ o:['5','8','11','15'],c:2,
+ d:'Son 11 temáticas, desde conectividad e inclusión digital hasta gobernanza de datos y ciberseguridad. Para explorar, se abre la gráfica de sitios de uso de Internet.',
+ f:'Fuente: Sección Indicadores del Observatorio.',k:'shiny',
+ rec:'https://dianabastidas.shinyapps.io/sitiosuso_Internet/',pag:B+'Indicadores/Conectividad-e-inclusion-digital/397620:Sitios-de-uso-de-Internet',ind:'Sitios de uso de Internet',tema:'Conectividad e inclusión digital'},
+{r:'m',tipo:'Shiny',q:'¿Qué porcentaje de los hogares campesinos tenía conexión a Internet en 2025?',
+ donde:'Pista de navegación: Indicadores, temática de conectividad e inclusión digital.',
+ o:['46,1%','60,3%','73,9%','67,5%'],c:1,
+ d:'El 60,3% de los hogares campesinos estaba conectado, 14,2 puntos porcentuales más que en 2024.',
+ f:'Fuente: Encuesta Nacional de Calidad de Vida, Departamento Administrativo Nacional de Estadística, 2025.',k:'campesino',
+ rec:'https://srruizr1.shinyapps.io/HogaresCampesinosConex1/',pag:B+'Indicadores/Conectividad-e-inclusion-digital/383122:Hogares-campesinos-con-conexion-a-Internet',ind:'Hogares campesinos con conexión a Internet',tema:'Conectividad e inclusión digital'},
+{r:'',tipo:'Shiny',q:'En los indicadores del Observatorio, ¿cuándo se considera campesino un hogar?',
+ donde:'Pista de navegación: indicador «Hogares campesinos con conexión a Internet», definición.',
+ o:['Cuando vive en zona rural dispersa','Cuando su ingreso principal es agropecuario','Cuando al menos uno de sus miembros se identifica como campesino','Cuando está en un municipio de categoría seis'],c:2,
+ d:'Un hogar es campesino cuando al menos uno de sus miembros se identifica subjetivamente como campesino o campesina. Es una definición por autorreconocimiento, no por ubicación ni por ingreso.',
+ f:'Fuente: Definición del indicador, Observatorio.',k:'campesino',
+ rec:'https://srruizr1.shinyapps.io/HogaresCampesinosConex1/',pag:B+'Indicadores/Conectividad-e-inclusion-digital/383122:Hogares-campesinos-con-conexion-a-Internet',ind:'Hogares campesinos con conexión a Internet',tema:'Conectividad e inclusión digital'},
+{r:'cm',tipo:'Documentos',q:'Según el estudio con enfoque diferencial étnico y campesino, ¿qué población tenía el menor uso de Internet en 2024?',
+ donde:'Pista de navegación: menú «Publicaciones», «Estudios Sectoriales/Informes».',
+ o:['Pueblos indígenas','Población afrodescendiente','Población campesina','Población sin pertenencia étnica'],c:0,
+ d:'Los pueblos indígenas tienen el mayor rezago: 51,6% usa Internet, 29,6 puntos menos que la población sin pertenencia étnica (81,2%). En la población campesina el uso es 63,6%, frente a 83,6% en la no campesina. El estudio se publica cada año; al explorar verá las carátulas de la serie.',
+ f:'Fuente: Tenencia y uso de las TIC en Colombia con enfoque diferencial étnico y campesino (2023-2024), Observatorio.',k:'enfoque',
+ gal:ENF,rec:ENF[0].pdf,pag:B+'Publicaciones/',t:'Estudios con enfoque diferencial',ruta:rEnf},
+{r:'m',tipo:'Documentos',q:'¿Cuál es la fuente principal del estudio anual de tenencia y uso de las TIC con enfoque diferencial?',
+ donde:'Pista de navegación: menú «Publicaciones», estudio de enfoque diferencial étnico y campesino.',
+ o:['Encuesta de Micronegocios','Encuesta Nacional de Calidad de Vida','Censo Nacional Agropecuario','Reporte trimestral de los operadores'],c:1,
+ d:'La fuente principal es la Encuesta Nacional de Calidad de Vida, en su módulo de tecnologías de la información y las comunicaciones, complementada con la encuesta de tecnologías en hogares. La población Rrom se excluye por su baja representatividad en la muestra.',
+ f:'Fuente: Tenencia y uso de las TIC en Colombia con enfoque diferencial étnico y campesino (2023-2024), Observatorio.',k:'enfoque',
+ gal:ENF,rec:ENF[0].pdf,pag:B+'Publicaciones/',t:'Estudios con enfoque diferencial',ruta:rEnf},
+{r:'',tipo:'Documentos',q:'Según el estudio con enfoque diferencial, ¿qué porcentaje de la población campesina usa computador para acceder a Internet?',
+ donde:'',o:['10,1%','38,2%','63,6%','97,0%'],c:0,
+ d:'Solo el 10,1% de la población campesina usa computador para conectarse, frente al 38,2% de la población no campesina. El celular es el principal medio de conexión en todos los grupos: cerca del 97% de quienes usan Internet.',
+ f:'Fuente: Tenencia y uso de las TIC en Colombia con enfoque diferencial étnico y campesino (2023-2024), Observatorio.',k:'enfoque',
+ gal:ENF,rec:ENF[0].pdf,pag:B+'Publicaciones/',t:'Estudios con enfoque diferencial',ruta:rEnf},
+{r:'c',tipo:'Power BI',q:'¿Qué puntaje obtuvo Colombia en el Índice de Desarrollo de las TIC de la Unión Internacional de Telecomunicaciones con datos de 2024?',
+ donde:'Pista de navegación: el primer indicador de la página de inicio.',
+ o:['63,1','72,6','79,4','85,0'],c:2,
+ d:'Colombia obtuvo 79,4 sobre 100, por encima del promedio de América (78,5).',
+ f:'Fuente: Unión Internacional de Telecomunicaciones, 2024.',k:'idi',
+ rec:'https://app.powerbi.com/view?r=eyJrIjoiNzhhMmVlOTgtNTVlNi00M2E5LThjODItMTI1ZDI5ZjI3ZmM3IiwidCI6IjFhMDY3M2M2LTI0ZTEtNDc2ZC1iYjRkLWJhNmE5MWEzYzU4OCIsImMiOjR9',pag:B+'Temas-Macro/Indice-Internacional-de-Desarrollo-TIC/383796:Indice-de-Desarrollo-de-las-TIC-ICT-Development-Index-IDI',tm:'Índice de Desarrollo de las TIC'},
+{r:'',tipo:'Gráfica interactiva',q:'¿Cuántos accesos a Internet móvil registraba Colombia en el segundo trimestre de 2026?',
+ donde:'Pista de navegación: indicadores de conectividad; también aparece en el inicio.',
+ o:['10,78 millones','31,2 millones','49,6 millones','62,4 millones'],c:2,
+ d:'Se registraron 49,6 millones de accesos móviles, unos 92 por cada 100 habitantes: 26,6 millones por demanda y 23,0 millones por suscripción. Es información preliminar.',
+ f:'Fuente: Boletín trimestral Sector TIC, segundo trimestre de 2026.',k:'accesos',
+ rec:F+'articles-383126_grafica.html',pag:B+'Indicadores/Conectividad-e-inclusion-digital/383126:Accesos-a-Internet-movil',ind:'Accesos a Internet móvil',tema:'Conectividad e inclusión digital'},
+{r:'m',tipo:'Documentos',q:'¿Cuántos suscriptores de televisión por suscripción había en Colombia en el segundo trimestre de 2026?',
+ donde:'Pista de navegación: «Estadísticas / Indicadores», «Operaciones Estadísticas», sector televisión.',
+ o:['2,98 millones','5,59 millones','8,40 millones','10,70 millones'],c:1,
+ d:'Había 5,59 millones de suscriptores, unos 10 por cada 100 habitantes, cerca de 8% menos que un año antes. En cambio, los ingresos por publicidad en televisión por suscripción más que se triplicaron.',
+ f:'Fuente: Boletín trimestral Sector Televisión por Suscripción y Comunitaria, segundo trimestre de 2026, información preliminar.',k:'boletin',
+ gal:[BOL[2]],rec:BOL[2].pdf,pag:BOL[2].lst,t:'Boletín trimestral Sector Televisión',ruta:rBol('Televisión')},
+{r:'',tipo:'Documentos',q:'¿Cuántos envíos de mensajería expresa se registraron en el segundo trimestre de 2026?',
+ donde:'Pista de navegación: franja «Novedades» del inicio, Boletín Trimestral Sector Postal.',
+ o:['2,9 millones','27,2 millones','60,8 millones','87,9 millones'],c:3,
+ d:'Se registraron 87,9 millones de envíos de mensajería expresa, 6,9% más que un año antes, con ingresos de 706.600 millones de pesos. Los envíos internacionales de entrada crecieron 62,7%.',
+ f:'Fuente: Boletín trimestral Sector Postal, segundo trimestre de 2026, cifras preliminares.',k:'boletin',
+ gal:[BOL[1]],rec:BOL[1].pdf,pag:BOL[1].lst,t:'Boletín trimestral Sector Postal',ruta:rBol('Postal')},
+{r:'m',tipo:'Shiny',q:'¿Cuántos puntos porcentuales aumentaron los hogares con Internet en los municipios de los Programas de Desarrollo con Enfoque Territorial entre 2024 y 2025?',
+ donde:'Pista de navegación: está entre los principales indicadores de la página de inicio.',
+ o:['8,3','14,2','23,5','3,0'],c:2,
+ d:'Subieron 23,5 puntos porcentuales y llegaron a 67,5% en 2025, el mayor aumento entre los indicadores destacados del inicio.',
+ f:'Fuente: Encuesta Nacional de Calidad de Vida, Departamento Administrativo Nacional de Estadística, 2025.',k:'shiny',
+ rec:'https://srruizr1.shinyapps.io/HogaresPDETConex1/',pag:B+'Indicadores/Conectividad-e-inclusion-digital/438068:Hogares-PDET-con-conexion-a-internet',ind:'Hogares con conexión en municipios de los Programas de Desarrollo con Enfoque Territorial',tema:'Conectividad e inclusión digital'},
+{r:'',tipo:'Power BI',q:'¿De qué instrumento salen los datos del Índice de Gobierno Digital?',
+ donde:'Pista de navegación: menú «Temas Macro».',
+ o:['Encuesta Nacional de Calidad de Vida','Formulario Único de Reporte de Avances de la Gestión','Censo Nacional de Población y Vivienda','Reporte trimestral de los operadores'],c:1,
+ d:'Sale del Formulario Único de Reporte de Avances de la Gestión, que diligencian las entidades públicas nacionales y territoriales.',
+ f:'Fuente: Ficha metodológica del Índice de Gobierno Digital.',k:'igd',
+ rec:'https://app.powerbi.com/view?r=eyJrIjoiMWM4ZmJlNGItNzM5Yi00MTUzLTllMzItM2YwMTljYjgyN2UwIiwidCI6IjFhMDY3M2M2LTI0ZTEtNDc2ZC1iYjRkLWJhNmE5MWEzYzU4OCIsImMiOjR9',pag:B+'Temas-Macro/Indice-de-Gobierno-Digital/384051:Indice-de-Gobierno-Digital',tm:'Índice de Gobierno Digital'},
+{r:'m',tipo:'Power BI',q:'¿Cuántos indicadores componen el Índice de Brecha Digital?',
+ donde:'Pista de navegación: menú «Temas Macro», documento «El abecé del Índice de Brecha Digital».',
+ o:['12','18','26','40'],c:2,
+ d:'Son 26 indicadores: 9 de acceso material, 7 de motivación, 6 de aprovechamiento y 4 de habilidades digitales.',
+ f:'Fuente: El abecé del Índice de Brecha Digital, Observatorio.',k:'ibd',
+ rec:'https://app.powerbi.com/view?r=eyJrIjoiODE2MmJkMGUtZDQyNy00M2Q4LTlmYjAtOTU5OTY1OTg1ZjNkIiwidCI6IjFhMDY3M2M2LTI0ZTEtNDc2ZC1iYjRkLWJhNmE5MWEzYzU4OCIsImMiOjR9',pag:B+'Temas-Macro/Indice-de-Brecha-Digital/384050:Indice-de-Brecha-Digital',tm:'Índice de Brecha Digital'},
+{r:'',tipo:'Shiny',q:'¿Qué porcentaje de las empresas implementaba inteligencia artificial según la medición de 2020?',
+ donde:'Pista de navegación: Indicadores, temática de inteligencia artificial.',
+ o:['2,1%','7,6%','15,4%','31,0%'],c:1,
+ d:'El 7,6% de las empresas implementaba inteligencia artificial.',
+ f:'Fuente: Encuesta de Tecnologías de la Información y las Comunicaciones en Empresas, Departamento Administrativo Nacional de Estadística, 2020.',k:'shiny',
+ rec:'https://juliandavid.shinyapps.io/EmpresasDesarIA/',pag:B+'Indicadores/Inteligencia-Artificial-IA/383156:Empresas-que-desarrollan-alguna-herramienta-o-aplicacion-de-IA',ind:'Empresas que desarrollan herramientas de inteligencia artificial',tema:'Inteligencia Artificial (IA)'},
+{r:'',tipo:'Shiny',q:'¿Qué encuesta alimenta el indicador de personas de 18 años o más que hicieron trámites en línea con entidades del gobierno?',
+ donde:'Pista de navegación: Indicadores, temática de gobierno digital.',
+ o:['Encuesta Nacional de Calidad de Vida','Encuesta de Micronegocios','Encuesta de Tecnologías de la Información y las Comunicaciones en Hogares','Gran Encuesta Integrada de Hogares'],c:2,
+ d:'Lo alimenta la Encuesta de Tecnologías de la Información y las Comunicaciones en Hogares de 2024. Se desagrega por área, tipo de trámite y sexo.',
+ f:'Fuente: Departamento Administrativo Nacional de Estadística, 2024.',k:'shiny',
+ rec:'https://juliandavid.shinyapps.io/PersonasTramitesGovTIC/',pag:B+'Indicadores/Gobierno-digital/383167:Personas-de-18-anos-o-mas-que-buscaron-informacion-o-realizaron-tramites-en-linea-con-entidades-del-gobierno',ind:'Personas que hicieron trámites en línea con el gobierno',tema:'Gobierno digital'},
+{r:'',tipo:'Power BI',q:'¿Cuáles son los dos pilares del Índice de Desarrollo de las TIC de la Unión Internacional de Telecomunicaciones?',
+ donde:'Pista de navegación: menú «Temas Macro».',
+ o:['Acceso, uso y habilidades','Conectividad universal y conectividad significativa','Infraestructura y precios','Gobierno, empresas y hogares'],c:1,
+ d:'Los pilares son conectividad universal y conectividad significativa; sus indicadores se normalizan de 0 a 100.',
+ f:'Fuente: Página del índice en Temas Macro del Observatorio.',k:'idi',
+ rec:'https://app.powerbi.com/view?r=eyJrIjoiNzhhMmVlOTgtNTVlNi00M2E5LThjODItMTI1ZDI5ZjI3ZmM3IiwidCI6IjFhMDY3M2M2LTI0ZTEtNDc2ZC1iYjRkLWJhNmE5MWEzYzU4OCIsImMiOjR9',pag:B+'Temas-Macro/Indice-Internacional-de-Desarrollo-TIC/383796:Indice-de-Desarrollo-de-las-TIC-ICT-Development-Index-IDI',tm:'Índice de Desarrollo de las TIC'},
+{r:'m',tipo:'Power BI',q:'En el Índice de Brecha Digital 2025, ¿cuál de las cuatro dimensiones tiene el valor más alto, es decir, el mayor rezago?',
+ donde:'Pista de navegación: menú «Temas Macro», tablero del índice, página de dimensiones.',
+ o:['Motivación','Acceso material','Habilidades digitales','Aprovechamiento'],c:2,
+ d:'Habilidades digitales tiene el valor más alto (0,527), seguida de aprovechamiento (0,434), acceso material (0,415) y motivación (0,061). Acceso material fue la que más mejoró.',
+ f:'Fuente: Boletín de resultados del Índice de Brecha Digital 2025.',k:'ibd',
+ rec:'https://app.powerbi.com/view?r=eyJrIjoiODE2MmJkMGUtZDQyNy00M2Q4LTlmYjAtOTU5OTY1OTg1ZjNkIiwidCI6IjFhMDY3M2M2LTI0ZTEtNDc2ZC1iYjRkLWJhNmE5MWEzYzU4OCIsImMiOjR9',pag:B+'Temas-Macro/Indice-de-Brecha-Digital/384050:Indice-de-Brecha-Digital',tm:'Índice de Brecha Digital'},
+{r:'cm',tipo:'Power BI',q:'En el Índice de Brecha Digital 2025, ¿qué departamento tiene la menor brecha digital?',
+ donde:'Pista de navegación: menú «Temas Macro», tablero del índice; filtre por departamento.',
+ o:['Antioquia','Bogotá','Valle del Cauca','Atlántico'],c:1,
+ d:'Bogotá tiene la menor brecha (0,247) y Vichada la mayor (0,697). El valor nacional mejoró de 0,384 en 2024 a 0,370 en 2025.',
+ f:'Fuente: Boletín de resultados del Índice de Brecha Digital 2025.',k:'ibd',
+ rec:'https://app.powerbi.com/view?r=eyJrIjoiODE2MmJkMGUtZDQyNy00M2Q4LTlmYjAtOTU5OTY1OTg1ZjNkIiwidCI6IjFhMDY3M2M2LTI0ZTEtNDc2ZC1iYjRkLWJhNmE5MWEzYzU4OCIsImMiOjR9',pag:B+'Temas-Macro/Indice-de-Brecha-Digital/384050:Indice-de-Brecha-Digital',tm:'Índice de Brecha Digital'},
+{r:'',tipo:'Power BI',q:'En el Índice de Brecha Digital 2025, ¿qué departamento tiene la mayor brecha digital?',
+ donde:'Pista de navegación: menú «Temas Macro», tablero del índice; ordene los departamentos.',
+ o:['Guainía','Vichada','Vaupés','La Guajira'],c:1,
+ d:'Vichada tiene la mayor brecha (0,697), casi tres veces la de Bogotá (0,247). El índice se calcula para los 32 departamentos y Bogotá.',
+ f:'Fuente: Boletín de resultados del Índice de Brecha Digital 2025.',k:'ibd',
+ rec:'https://app.powerbi.com/view?r=eyJrIjoiODE2MmJkMGUtZDQyNy00M2Q4LTlmYjAtOTU5OTY1OTg1ZjNkIiwidCI6IjFhMDY3M2M2LTI0ZTEtNDc2ZC1iYjRkLWJhNmE5MWEzYzU4OCIsImMiOjR9',pag:B+'Temas-Macro/Indice-de-Brecha-Digital/384050:Indice-de-Brecha-Digital',tm:'Índice de Brecha Digital'}
+];
+P.forEach(p=>{if(!p.ruta)p.ruta=p.ind?rInd(p.tema,p.ind,p.pag):rTM(p.tm,p.pag,p.rec);p.t=p.t||p.ind||p.tm});
+
+const EXTRA=[
+ {t:'Hogares con tenencia de bienes TIC',tipo:'Shiny',rec:'https://ontic2025.shinyapps.io/HogaresTenenciaTIC1/',pag:B+'Indicadores/Conectividad-e-inclusion-digital/383057:Hogares-con-tenencia-de-bienes-TIC',r:'Estadísticas / Indicadores, Indicadores, Conectividad e inclusión digital',dato:'Por tipo de bien, departamento y área'},
+ {t:'Encuesta Nacional de Calidad de Vida: microdatos',tipo:'Catálogo de datos',rec:B+'Catalogo-de-Datos/Encuesta-Calidad-de-Vida/',pag:B+'Catalogo-de-Datos/Encuesta-Calidad-de-Vida/',r:'Catálogo de Datos, Encuesta Calidad de Vida',dato:'Diccionarios y microdatos 2019 a 2023 en varios formatos'}];
+
+const RONDAS={5:'Ronda de 5',10:'Ronda de 10',15:'Ronda de 15'};
+const revolver=a=>{const b=a.slice();for(let k=b.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[b[k],b[j]]=[b[j],b[k]]}return b};
+P.forEach(p=>{p.g=p.tipo==='ArcGIS'?'geo':p.tipo==='Power BI'?'pbi':p.gal?(p.gal===ENF?'enf':'bol'):'ind'});
+const GRUPOS=[
+ {g:'geo',t:'Mapas del Geoportal',d:'Centros Digitales, Escuelas Potencia y AvanzaTEC'},
+ {g:'pbi',t:'Tableros de Power BI',d:'Brecha digital, desarrollo de las TIC y gobierno digital'},
+ {g:'ind',t:'Gráficas de indicadores',d:'Shiny y gráficas interactivas de conectividad'},
+ {g:'bol',t:'Boletines trimestrales',d:'Sector TIC, postal y televisión'},
+ {g:'enf',t:'Estudios con enfoque diferencial',d:'Serie anual con la Encuesta Nacional de Calidad de Vida'},
+ {g:'*',t:'Todas las preguntas',d:'El concurso completo'}];
+let nombreRonda='';
+let ronda='5',Q=[],EST=[];
+const T=30,L=276.5;
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('es-CO');
+const SH=['<path d="M12 3 22 21H2z" fill="#fff"/>','<path d="M12 2 22 12 12 22 2 12z" fill="#fff"/>','<circle cx="12" cy="12" r="9" fill="#fff"/>','<rect x="3" y="3" width="18" height="18" rx="3" fill="#fff"/>'];
+const LET=['A','B','C','D'];
+let i=0,aciertos=0,t=T,tick=null,resp=false,c50=3,paso=0,actual=null;
+const enMarco=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+
+const porRonda=r=>revolver(P).slice(0,+r);
+function textoRonda(){const n=+ronda;EST=Array(n).fill('');Q=[];i=0;aciertos=0;escalera();$('rondaTx').textContent=`${n} preguntas revueltas de las ${P.length} del banco, unos ${Math.ceil(n*1.2)} minutos.`;}
+for(const b of document.querySelectorAll('.rondas .bt'))b.onclick=()=>{ronda=b.dataset.r;for(const x of document.querySelectorAll('.rondas .bt'))x.classList.toggle('on',x===b);textoRonda()};
+
+function vista(id){
+  for(const v of document.querySelectorAll('.vista'))v.classList.toggle('on',v.id===id);
+  $('esc').classList.toggle('ancho',id==='vGeo');
+  if(id!=='vGeo')$('ifrGeo').src='about:blank';
+  try{window.scrollTo(0,0)}catch(e){}
+}
+function escalera(){
+  const n=EST.length,jug=$('vPreg').classList.contains('on');
+  const tx={ok:'Correcta',no:'Incorrecta','':'Pendiente'};
+  $('esca').innerHTML=EST.map((e,k)=>`<li class="${e}${k===i&&jug?' act':''}"><span>Pregunta ${k+1}</span><span class="es"><i></i>${k===i&&jug&&!e?'En juego':tx[e]}</span></li>`).join('');
+  const resp_=EST.filter(Boolean).length;
+  $('pts').textContent=`${aciertos} de ${resp_}`;
+  $('comTx').textContent=`Cincuenta y cincuenta disponibles: ${c50} de 3`;
+  $('barra').style.width=(n?resp_/n*100:0)+'%';
+  const a=$('esca').querySelector('.act');if(a)a.scrollIntoView({block:'nearest'});
+}
+function iniciar(lista,nombre){Q=lista?revolver(lista):porRonda(ronda);nombreRonda=nombre||RONDAS[ronda];EST=Array(Q.length).fill('');i=0;aciertos=0;c50=3;pregunta()}
+$('grupos').innerHTML=GRUPOS.map(x=>{const n=x.g==='*'?P.length:P.filter(p=>p.g===x.g).length;return `<button class="ci" data-g="${x.g}"><b>${n}</b><span><strong>${x.t}</strong></span><span style="font-size:14px">${x.d}</span><small>Jugar ${n===1?'esta pregunta':'estas '+n+' preguntas'}</small></button>`}).join('');
+$('grupos').onclick=e=>{const b=e.target.closest('.ci');if(!b)return;const x=GRUPOS.find(y=>y.g===b.dataset.g);iniciar(x.g==='*'?P:P.filter(p=>p.g===x.g),x.t)};
+function pregunta(){
+  const p=Q[i];resp=false;vista('vPreg');$('vPreg').classList.remove('resp');
+  $('num').textContent=`${nombreRonda} · Pregunta ${i+1} de ${Q.length}`;
+  $('tipo').textContent='Recurso: '+p.tipo;$('tipo').className='etq'+(p.tipo==='ArcGIS'?' g':'');
+  $('preg').textContent=p.q;$('donde').textContent='';
+  p.ord=[0,1,2,3].sort(()=>Math.random()-.5);
+  $('opts').innerHTML=p.ord.map((k,pos)=>`<button class="op op${pos}" data-k="${k}"><span class="fg"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${SH[pos]}</svg></span><span class="lt">${LET[pos]}</span><span>${p.o[k]}</span></button>`).join('');
+  $('res').className='res';
+  $('c50').disabled=c50<1;$('c50').textContent=`Cincuenta y cincuenta (quedan ${c50})`;
+  t=T;pintar();clearInterval(tick);tick=setInterval(()=>{t--;pintar();if(t<=0)responder(-1)},1000);
+  escalera();
+}
+function pintar(){$('seg').textContent=Math.max(t,0);$('aro').style.strokeDashoffset=L*(1-Math.min(Math.max(t,0)/T,1));$('reloj').classList.toggle('prisa',t<=10)}
+function responder(k){
+  if(resp)return;resp=true;clearInterval(tick);$('vPreg').classList.add('resp');
+  const p=Q[i],ok=k===p.c;
+  for(const b of document.querySelectorAll('.op')){
+    const n=+b.dataset.k;b.disabled=true;
+    if(n===p.c){b.classList.add('bien');b.insertAdjacentHTML('beforeend','<span class="sello">Respuesta correcta</span>')}
+    else{b.classList.add('apaga');if(n===k)b.insertAdjacentHTML('beforeend','<span class="sello">Su respuesta</span>')}
+  }
+  $('c50').disabled=true;
+  if(ok)aciertos++;EST[i]=ok?'ok':'no';
+  $('resT').textContent=ok?'Correcto':(k<0?'Se acabó el tiempo':'No era esa');
+  $('res').className='res on'+(ok?'':' mal');
+  $('resD').textContent=(ok?'':'La respuesta es '+LET[p.ord.indexOf(p.c)]+': '+p.o[p.c]+'. ')+p.d;
+  $('resF').textContent=p.f;
+  $('sig').textContent=i===Q.length-1?'Ver resultado':'Siguiente pregunta';
+  escalera();$('abrir').focus();
+}
+function siguiente(){i++;if(i>=Q.length)fin();else pregunta()}
+function fin(){
+  vista('vFin');clearInterval(tick);
+  $('finT').textContent=aciertos===Q.length?'Usted conoce el Observatorio':'Gracias por participar';
+  $('finD').textContent=`Acertó ${aciertos} de ${Q.length} preguntas. Todo lo que vio está en ontic.mintic.gov.co: mapas del Geoportal, indicadores, tableros, boletines, estudios y microdatos abiertos.`;
+  $('barra').style.width='100%';
+}
+$('c50').onclick=()=>{if(resp||c50<1)return;c50--;$('c50').disabled=true;$('c50').textContent=`Cincuenta y cincuenta (quedan ${c50})`;escalera();const p=Q[i];const mal=[0,1,2,3].filter(k=>k!==p.c).sort(()=>Math.random()-.5).slice(0,2);for(const b of document.querySelectorAll('.op'))if(mal.includes(+b.dataset.k)){b.classList.add('oculta');b.disabled=true}};
+$('opts').onclick=e=>{const b=e.target.closest('.op');if(b&&!b.disabled)responder(+b.dataset.k)};
+
+// Ventana del recurso: tablero incrustado o galería de carátulas
+function galeria(lista){
+  return lista.map(x=>`<article class="car"><div class="img"><span>${x.t}</span><img src="${x.img}" alt="Carátula: ${x.t}" onerror="this.remove()"></div><div class="tx"><h3>${x.t}</h3><p>${x.p}</p><p class="fte">${x.f}</p><div class="acc"><a class="bt v" href="${x.pdf}" target="_blank" rel="noopener">Abrir el documento</a>${x.lst?`<a href="${x.lst}" target="_blank" rel="noopener">Listado</a>`:''}</div></div></article>`).join('');
+}
+function abrir(o){
+  actual=o;$('vT').textContent=o.t;$('vAbrir').href=o.gal?o.pag:o.rec;
+  const g=!!o.gal;$('gal').hidden=!g;$('ifr').hidden=g;
+  if(g){$('gal').innerHTML=galeria(o.gal);$('aviso').classList.remove('on');$('ifr').src='about:blank'}
+  else{$('aviso').classList.toggle('on',enMarco);if($('ifr').src!==o.rec)$('ifr').src=o.rec}
+  $('velo').classList.add('on');paso=0;dibRuta();mostrar(o.pest||'rec');$('cerrar').focus();
+}
+function mostrar(){$('pRec').hidden=false;$('pRuta').hidden=true}
+function cerrar(){$('velo').classList.remove('on');$('ifr').src='about:blank'}
+function dibRuta(){
+  const Rt=actual&&actual.ruta;if(!Rt)return;const s=Rt[paso];
+  $('sUrl').textContent=s.u;
+  $('sMenu').innerHTML=MENU.map(m=>`<span class="${m===s.m&&paso>0?'on':''}">${m}</span>`).join('');
+  $('sMig').textContent=s.mig;
+  const cur='<svg class="cursor" width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M1 1v16l4-4 3 6 3-1-3-6h6z" fill="#051844" stroke="#fff"/></svg>';
+  $('sTarj').innerHTML=s.t.map(x=>`<span class="${x===s.on?'on':''}">${x}${x===s.on?cur:''}</span>`).join('');
+  $('lpasos').innerHTML=Rt.map((r,k)=>`<li class="${k===paso?'on':''}" data-k="${k}"><i>${k+1}</i><span>${r.d}<small>${r.mig}</small></span></li>`).join('');
+  $('pAnt').disabled=paso===0;$('pSig').disabled=paso===Rt.length-1;
+}
+$('lpasos').onclick=e=>{const li=e.target.closest('li');if(li){paso=+li.dataset.k;dibRuta()}};
+$('pAnt').onclick=()=>{if(paso>0){paso--;dibRuta()}};
+$('pSig').onclick=()=>{if(paso<actual.ruta.length-1){paso++;dibRuta()}};
+
+$('cerrar').onclick=cerrar;
+$('abrir').onclick=()=>abrir({...Q[i],pest:'rec'});
+
+// Geoportal
+function geo(){
+  const btn=(g,k)=>`<button data-u="${g.u}" data-t="${g.t}">${g.t}</button>`;
+  $('geoLista').innerHTML='<h3>Conectividad</h3>'+GEO_CON.slice(0,2).map(btn).join('')+'<h3>Transformación digital</h3>'+GEO_TD.map(btn).join('');
+  $('geoLista').onclick=e=>{const b=e.target.closest('button');if(b)verMapa(b.dataset.u,b.dataset.t)};
+}
+function verMapa(u,tt){$('ifrGeo').src=u;$('geoT').textContent=tt;$('geoA').href=u;for(const b of $('geoLista').querySelectorAll('button'))b.classList.toggle('on',b.dataset.u===u)}
+function irGeo(){clearInterval(tick);vista('vGeo');$('avisoGeo').classList.toggle('on',enMarco);verMapa(CD,'Centros Digitales')}
+
+// Conceptos y catálogo
+geo();textoRonda();
+$('empezar').onclick=()=>iniciar();
+$('pts').textContent='0 de 0';$('otra').onclick=()=>{clearInterval(tick);vista('vInicio')};
+$('sig').onclick=siguiente;
+$('irInicio').onclick=()=>{clearInterval(tick);vista('vInicio')};
+$('irGeo').onclick=irGeo;$('finGeo').onclick=irGeo;
+$('pant').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+document.addEventListener('keydown',e=>{
+  if($('velo').classList.contains('on')){if(e.key==='Escape')cerrar();return}
+  if(!$('vPreg').classList.contains('on'))return;
+  const m={'1':0,'2':1,'3':2,'4':3,a:0,b:1,c:2,d:3}[e.key.toLowerCase()];
+  if(m!==undefined&&!resp){const b=document.querySelectorAll('.op')[m];if(b&&!b.disabled)responder(+b.dataset.k)}
+  else if(e.key==='Enter'&&resp&&document.activeElement.tagName!=='BUTTON')siguiente();
+  else if(e.key.toLowerCase()==='r'&&resp)$('abrir').click();
+});
+vista('vInicio');
+}
+</script>
+</body>
+</html>
